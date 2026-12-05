@@ -7,13 +7,13 @@
 <meta name="description" content="SKHB Construction Ltd — London restaurant builders specialising in full builds, kitchen fit-outs, renovations and maintenance. Kudu Grill, Casa do Frango, Lisboeta and more. On time, on budget.">
 <meta name="keywords" content="restaurant construction London, restaurant fit-out, kitchen fit-out London, restaurant builder, hospitality construction, bar construction London, SKHB Construction">
 <meta property="og:title" content="SKHB Construction | London's Specialist Restaurant Builders">
-<meta property="og:description" content="100+ projects. 20+ years. 14 specialist trades, all in-house. We build London's best restaurants, from shell to service. Kudu Grill, Lisboeta, Casa do Frango and more.">
+<meta property="og:description" content="20+ years. 14 specialist trades, all in-house. We build London's best restaurants, from shell to service. Kudu Grill, Lisboeta, Casa do Frango and more.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://skhb.co.uk/">
 <meta property="og:image" content="https://skhb.co.uk/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SKHB Construction | London's Specialist Restaurant Builders">
-<meta name="twitter:description" content="100+ projects. 20+ years. 14 specialist trades, all in-house. We build London's best restaurants, from shell to service.">
+<meta name="twitter:description" content="20+ years. 14 specialist trades, all in-house. We build London's best restaurants, from shell to service.">
 <meta name="twitter:image" content="https://skhb.co.uk/og-image.jpg">
 <link rel="canonical" href="https://skhb.co.uk/">
 <link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
@@ -695,7 +695,7 @@ footer { overflow: hidden; }
   letter-spacing: 1px;
   cursor: pointer;
   transition: background 0.3s;
-  align-self: centre;
+  align-self: center;
   border-radius: 4px;
 }
 .contact-form button:hover { background: var(--bamboo); }
@@ -830,7 +830,7 @@ footer {
   max-width: 1060px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 0;
   text-align: center;
 }
@@ -858,11 +858,9 @@ footer {
   .stats-bar .stat-item { padding: 24px 12px; }
   .stats-bar .stat-number { font-size: 34px; }
   .stats-bar .stat-item:nth-child(2) { border-right: none; }
-  .stats-bar .stat-item:nth-child(4) { border-right: none; }
+  .stats-bar .stat-item:last-child { grid-column: 1 / -1; border-top: 1px solid rgba(139,168,136,0.3); }
 }
-@media (max-width: 480px) {
-  .stats-bar { grid-template-columns: repeat(2, 1fr); }
-}
+
 
 /* BROCHURE BUTTON */
 .btn-secondary {
@@ -969,7 +967,7 @@ footer {
   background: var(--rice);
   display: inline-flex;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E");
-  background-size: 14px; background-position: centre; background-repeat: no-repeat;
+  background-size: 14px; background-position: center; background-repeat: no-repeat;
 }
 .comparison-col.typical li::before {
   content: '';
@@ -979,7 +977,7 @@ footer {
   background: #c9c0b5;
   display: inline-flex;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6L6 18M6 6l12 12'/%3E%3C/svg%3E");
-  background-size: 12px; background-position: centre; background-repeat: no-repeat;
+  background-size: 12px; background-position: center; background-repeat: no-repeat;
 }
 .comparison-col.typical li {
   color: #777;
@@ -1187,15 +1185,11 @@ footer {
 <section class="bg-jungle" style="padding: 0 24px;">
   <div class="stats-bar">
     <div class="stat-item">
-      <div class="stat-number" data-count="100" data-suffix="+">0</div>
-      <div class="stat-desc">Projects Completed</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number" data-count="20" data-suffix="+">0</div>
+      <div class="stat-number" data-count="20" data-suffix="+">20+</div>
       <div class="stat-desc">Years Experience</div>
     </div>
     <div class="stat-item">
-      <div class="stat-number" data-count="14" data-suffix="">0</div>
+      <div class="stat-number" data-count="14" data-suffix="">14</div>
       <div class="stat-desc">Specialist Trades &amp; Services</div>
     </div>
     <div class="stat-item">
@@ -1483,7 +1477,7 @@ footer {
   <!-- TECHNOLOGY BANNER -->
   <div style="max-width:1060px;margin:40px auto 0;background:var(--volcanic);border-radius:6px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 2px 16px rgba(0,0,0,0.08)">
     <img src="images/lidar-007.jpg" alt="LiDAR 3D scanning for restaurant construction" style="width:100%;height:100%;object-fit:cover;min-height:220px" loading="lazy">
-    <div style="padding:40px;display:flex;flex-direction:column;justify-content:centre">
+    <div style="padding:40px;display:flex;flex-direction:column;justify-content:center">
       <h3 style="font-family:'Fraunces',serif;font-size:22px;color:var(--linen);margin-bottom:8px">LiDAR Scanning &amp; 3D Design</h3>
       <p style="font-size:14px;color:rgba(255,255,255,0.7);margin-bottom:16px;line-height:1.6">We use LiDAR 3D scanning and SketchUp modelling to plan every build with millimetre accuracy. The only small restaurant builder in London doing this.</p>
       <a href="design-technology.html" style="display:inline-block;font-size:13px;color:var(--rice);text-decoration:none;font-family:'Fraunces',serif;letter-spacing:0.3px;transition:color 0.3s">Explore Our Technology &rarr;</a>
@@ -1638,7 +1632,7 @@ footer {
       </div>
       <button type="submit">Send Message</button>
     </form>
-    <p class="contact-alt">Or email us directly at <a href="mailto:sununu@skhb.co.uk">sununu@skhb.co.uk</a></p>
+    <p class="contact-alt">Or call <a href="tel:+447791112982">07791 112982</a>, or email <a href="mailto:sununu@skhb.co.uk">sununu@skhb.co.uk</a></p>
   </div>
 </section>
 
@@ -1664,7 +1658,7 @@ footer {
     <div class="footer-contact">
       <h4>Get In Touch</h4>
       <p><a href="mailto:sununu@skhb.co.uk">sununu@skhb.co.uk</a></p>
-      <p><a href="https://wa.me/447791112982">WhatsApp</a></p>
+      <p><a href="tel:+447791112982">07791 112982</a></p><p><a href="https://wa.me/447791112982">WhatsApp</a></p>
       <p style="margin-top:12px;color:var(--stone);font-style:italic">London, UK</p>
     </div>
   </div>
