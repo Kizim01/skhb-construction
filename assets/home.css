@@ -210,3 +210,8 @@
   .work-grid .tile { flex: 0 0 82vw; aspect-ratio: 4 / 4.6; }
   .arrow { width: 44px; height: 44px; }
 }
+
+.area-list li a { color: var(--text); text-decoration: none; }
+.area-list li:has(a) { border-color: rgba(255,255,255,0.22); background: rgba(255,255,255,0.09); }
+.area-list li:has(a):hover { background: rgba(255,255,255,0.16); }
+.areas .center-link { text-align: center; margin-top: 28px; }
