@@ -182,7 +182,7 @@
 .seq-head { text-align: center; width: 100%; }
 .seq-head .headline { font-size: clamp(28px, 4.2vw, 54px); }
 .seq-stage { position: relative; width: min(100%, 1100px, calc((100svh - 300px) * 2)); min-width: min(100%, 520px); aspect-ratio: 2 / 1; margin: 0 auto; border-radius: var(--radius-lg); overflow: hidden; background: var(--bg-3); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 40px 100px rgba(0,0,0,0.6), 0 0 120px rgba(59,158,255,0.12); }
-.seq-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.seq-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
 .seq-canvas { display: block; }
 .seq-live .seq-l2 { clip-path: inset(0 calc(100% - var(--p2, 0) * 100%) 0 0); opacity: var(--io, 1); }
 .seq-live .seq-l3 { clip-path: inset(0 calc(100% - var(--p3, 0) * 100%) 0 0); opacity: var(--io, 1); }
