@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
-<style>.hero{background:linear-gradient(180deg,rgba(10,10,11,.3),rgba(10,10,11,.55) 60%,#0a0a0b),url('images/design-002.webp') center/cover no-repeat}</style>
+<link rel="stylesheet" href="assets/seq.css">
 
 </head>
 <body>
@@ -30,12 +30,29 @@
 <!-- NAV -->
 <header class="site-nav"><div class="bar glass"><a class="logo" href="index.html" aria-label="SKHB Construction home">SKHB</a><ul class="links" id="navLinks"><li><a href="projects/">Work</a></li><li><a href="services/">Services</a></li><li><a href="design-technology.html" class="active" aria-current="page">3D scanning</a></li><li><a href="blog/">Blog</a></li><li><a href="index.html#contact">Contact</a></li></ul><a class="btn-primary nav-cta" href="index.html#contact">Start a project</a><button class="menu-btn" type="button" aria-label="Menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span></button></div></header>
 
-<!-- HERO -->
-<section class="hero">
-  <div>
-    <h1>Design &amp; Technology</h1>
-    <p>Drone, LiDAR &amp; 3D Design</p>
-    <a href="#process" class="btn">See our process</a>
+<!-- HERO: auto-playing site > LiDAR scan > 3D model > final build -->
+<section class="seq seq-top" aria-label="From site to LiDAR scan to 3D model to final build">
+  <div class="seq-sticky">
+    <div class="seq-head container">
+      <span class="eyebrow">Drone, LiDAR &amp; 3D Design</span>
+      <h1>Design &amp; Technology</h1>
+    </div>
+    <div class="seq-stage">
+      <img class="seq-layer seq-l0" src="images/design-001.webp" srcset="images/design-001-800.webp 800w, images/design-001.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" alt="3D model of a bar layout drawn before the build" loading="lazy">
+      <canvas class="seq-layer seq-canvas" role="img" aria-label="Animation: a LiDAR scanner on a tripod spins on the existing site, firing laser pulses that bounce back to build a 3D point cloud of the brick arch and terrace, then the 3D model of the new bar, shelving and seating is drawn inside it"></canvas>
+      <img class="seq-layer seq-l2" src="images/design-002.webp" srcset="images/design-002-800.webp 800w, images/design-002.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" alt="A real 3D model overlaid on the LiDAR scan of the site" loading="lazy">
+      <img class="seq-layer seq-l3" src="images/design-005.webp" srcset="images/design-005-800.webp 800w, images/design-005.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" alt="The finished bar and open kitchen, built to the model" loading="lazy">
+      <span class="seq-line" aria-hidden="true"></span>
+      <span class="seq-hud" aria-hidden="true"></span>
+    </div>
+    <p class="seq-cap" aria-hidden="true"></p>
+    <ol class="seq-steps container">
+      <li><button type="button" class="on" aria-pressed="true"><b>01</b> Site</button><span>We start with your site exactly as it stands today.</span></li>
+      <li><button type="button" aria-pressed="false"><b>02</b> LiDAR scan</button><span>The scanner spins and fires laser pulses. Each one bounces back, and the time it takes gives the distance to the millimetre.</span></li>
+      <li><button type="button" aria-pressed="false"><b>03</b> 3D model</button><span>We design your restaurant in 3D inside the scan, so everything fits the real building.</span></li>
+      <li><button type="button" aria-pressed="false"><b>04</b> Final build</button><span>We build from the 3D model, so the finished room matches the plan.</span></li>
+    </ol>
+    <p class="seq-cta"><a class="btn" href="#process">See our process</a></p>
   </div>
 </section>
 
@@ -353,5 +370,6 @@ document.querySelectorAll('.nav-links a').forEach(a => {
 </script>
 
 <script src="assets/site.js" defer></script>
+<script src="assets/scan.js" defer></script>
 </body>
 </html>
