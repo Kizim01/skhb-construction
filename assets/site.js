@@ -1,5 +1,17 @@
 // SKHB Construction — shared behaviour: nav, menu, scroll reveal, lightbox
 (function () {
+  // Reading progress line
+  var bar = document.createElement('div');
+  bar.className = 'progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  var setBar = function () {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.setProperty('--scroll', max > 0 ? Math.min(1, window.scrollY / max) : 0);
+  };
+  setBar();
+  window.addEventListener('scroll', setBar, { passive: true });
+
   var nav = document.querySelector('.site-nav');
   if (nav) {
     var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 24); };

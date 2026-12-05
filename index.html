@@ -181,7 +181,7 @@
   <img class="home-hero-img" src="images/img-000.webp" srcset="images/img-000-800.webp 800w, images/img-000.webp 1600w" sizes="100vw" alt="Kudu Grill dining room with green leather booths, built by SKHB" fetchpriority="high">
   <div class="home-hero-inner container">
     <span class="eyebrow">Restaurant and bar builders · London</span>
-    <h1 class="display">We build the rooms London queues for.</h1>
+    <h1 class="display" data-split>We build the rooms London queues for.</h1>
     <p class="lede">Kudu Grill, Fonda, Lisboeta, Casa do Frango. Shell to service, every trade in-house, one team from start to finish.</p>
     <div class="btn-row">
       <a href="#contact" class="btn-primary">Start a project</a>
@@ -193,8 +193,8 @@
 <!-- STATS -->
 <section class="stats-wrap" aria-label="Key facts">
   <div class="stats container">
-    <div class="stat glass"><strong>20+</strong><span>years on London sites</span></div>
-    <div class="stat glass"><strong>14</strong><span>specialist trades, all in-house</span></div>
+    <div class="stat glass"><strong data-count="20" data-suffix="+">20+</strong><span>years on London sites</span></div>
+    <div class="stat glass"><strong data-count="14">14</strong><span>specialist trades, all in-house</span></div>
     <div class="stat glass"><strong>1</strong><span>team, start to finish</span></div>
   </div>
 </section>
@@ -202,7 +202,7 @@
 <!-- PRESS -->
 <section class="press" aria-label="Featured in">
   <p class="press-label">Our builds have featured in</p>
-  <ul class="press-list"><li>Time Out</li><li>Evening Standard</li><li>Eater London</li><li>The Infatuation</li><li>Observer Food Monthly</li><li>Condé Nast Traveller</li></ul>
+  <div class="marquee"><ul class="press-list"><li>Time Out</li><li>Evening Standard</li><li>Eater London</li><li>The Infatuation</li><li>Observer Food Monthly</li><li>Condé Nast Traveller</li></ul><ul class="press-list" aria-hidden="true"><li>Time Out</li><li>Evening Standard</li><li>Eater London</li><li>The Infatuation</li><li>Observer Food Monthly</li><li>Condé Nast Traveller</li></ul></div>
 </section>
 
 <!-- WORK -->
@@ -321,16 +321,25 @@
   </div>
 </section>
 
-<!-- TECH -->
-<section id="tech" class="tech">
-  <img class="tech-img" src="images/lidar-007-800.webp" srcset="images/lidar-007-800.webp 800w, images/lidar-007.webp 1600w" sizes="100vw" alt="LiDAR point cloud scan of a venue interior" loading="lazy">
-  <div class="container">
-    <div class="tech-panel glass" data-reveal>
+<!-- TECH: scroll-driven model > scan > built sequence -->
+<section id="tech" class="seq" aria-label="3D scanning and design">
+  <div class="seq-sticky">
+    <div class="seq-head container">
       <span class="eyebrow">LiDAR · SketchUp · V-Ray</span>
       <h2 class="headline">See your restaurant before we build it.</h2>
-      <p class="muted">We scan your site to the millimetre, then show you photoreal 3D renders before work starts. Fewer surprises on site, better decisions up front.</p>
-      <a class="btn" href="design-technology.html">How the 3D process works</a>
     </div>
+    <div class="seq-stage">
+      <img class="seq-layer" src="images/design-001.webp" srcset="images/design-001-800.webp 800w, images/design-001.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" alt="3D model of a bar layout drawn before the build" loading="lazy">
+      <img class="seq-layer seq-l2" src="images/design-002.webp" srcset="images/design-002-800.webp 800w, images/design-002.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" alt="The same model overlaid with a LiDAR scan of the real site" loading="lazy">
+      <img class="seq-layer seq-l3" src="images/design-005.webp" srcset="images/design-005-800.webp 800w, images/design-005.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" alt="The finished bar and open kitchen, built to the model" loading="lazy">
+      <span class="seq-line" aria-hidden="true"></span>
+    </div>
+    <ol class="seq-steps container">
+      <li class="on"><b>01</b> Model<span>We draw your space in 3D.</span></li>
+      <li><b>02</b> Scan<span>LiDAR checks it to the millimetre.</span></li>
+      <li><b>03</b> Built<span>The room matches the plan.</span></li>
+    </ol>
+    <p class="seq-cta"><a class="btn" href="design-technology.html">How the 3D process works</a></p>
   </div>
 </section>
 

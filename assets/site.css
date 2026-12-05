@@ -408,3 +408,11 @@ section h3[style] { font-family: var(--font) !important; color: var(--text) !imp
 /* Section directly after a page title sits closer to it */
 .page-hero + section, .page-header + section, .blog-header + section { padding-top: 24px; }
 .page-hero + section .section-header:first-child { margin-top: 0; }
+
+/* Smooth cross-fade between pages (browsers that support it) */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.35s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* Reading progress line under the nav */
+.progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; z-index: 120; transform-origin: 0 50%; transform: scaleX(var(--scroll, 0)); background: linear-gradient(90deg, var(--accent), #fff); pointer-events: none; }
