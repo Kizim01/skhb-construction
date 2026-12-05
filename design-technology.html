@@ -16,389 +16,43 @@
 <link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="favicon.png" sizes="64x64">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<noscript></noscript>
+<meta name="theme-color" content="#0a0a0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"></noscript>
-<style>
-:root {
-  --jungle: #2D5A3D;
-  --bamboo: #5C4033;
-  --linen: #F7F3ED;
-  --rice: #8BA888;
-  --stone: #A89279;
-  --volcanic: #1E1E1E;
-}
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: 'Libre Baskerville', Georgia, serif;
-  color: var(--linen);
-  background: var(--volcanic);
-  line-height: 1.7;
-  overflow-x: hidden;
-}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/seq.css">
 
-/* NAV */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  background: #1E1E1E;
-  backdrop-filter: blur(10px);
-  padding: 16px 40px;
-  display: flex; justify-content: space-between; align-items: center;
-}
-.nav-logo {
-  font-family: 'Fraunces', serif;
-  font-size: 20px; font-weight: 700;
-  color: var(--linen);
-  text-decoration: none;
-  letter-spacing: 1px;
-}
-.nav-links { display: flex; gap: 28px; list-style: none; }
-.nav-links a {
-  color: var(--rice);
-  text-decoration: none;
-  font-size: 13px;
-  letter-spacing: 0.5px;
-  transition: color 0.3s;
-  text-transform: uppercase;
-}
-.nav-links a:hover, .nav-links a.active { color: var(--linen); }
-.hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; background: none; border: none; padding: 5px; }
-.hamburger span { width: 24px; height: 2px; background: var(--linen); transition: 0.3s; display: block; }
-
-/* HERO */
-.hero {
-  height: 100vh;
-  height: 100dvh;
-  background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('images/design-002.jpg') center/cover no-repeat;
-  display: flex; align-items: center; justify-content: center;
-  text-align: center; color: var(--linen);
-  padding: 0 20px;
-}
-.hero h1 {
-  font-family: 'Fraunces', serif;
-  font-size: clamp(32px, 5vw, 56px);
-  font-weight: 700;
-  margin-bottom: 16px;
-  line-height: 1.15;
-}
-.hero p {
-  font-size: clamp(15px, 2vw, 20px);
-  font-style: italic;
-  opacity: 0.9;
-  margin-bottom: 32px;
-}
-.btn {
-  display: inline-block;
-  padding: 13px 36px;
-  border: 2px solid var(--rice);
-  color: var(--linen);
-  text-decoration: none;
-  font-family: 'Fraunces', serif;
-  font-size: 15px;
-  letter-spacing: 1px;
-  transition: all 0.3s;
-}
-.btn:hover { background: var(--jungle); border-color: var(--jungle); }
-
-/* SECTIONS */
-section { padding: 80px 24px; }
-.bg-volcanic { background: var(--volcanic); color: var(--linen); }
-.bg-dark-alt { background: #151515; color: var(--linen); }
-.bg-jungle { background: var(--jungle); color: var(--linen); }
-
-.section-header {
-  text-align: center;
-  max-width: 600px;
-  margin: 0 auto 50px;
-}
-.section-header h2 {
-  font-family: 'Fraunces', serif;
-  font-size: clamp(26px, 3.5vw, 36px);
-  font-weight: 600;
-  margin-bottom: 12px;
-  color: var(--linen);
-}
-.section-header p {
-  font-size: 15px;
-  color: var(--rice);
-}
-.section-header .line {
-  width: 50px; height: 2px;
-  background: var(--rice);
-  margin: 16px auto 0;
-}
-
-/* INTRO */
-.intro-content {
-  max-width: 800px;
-  margin: 0 auto;
-}
-.intro-content p {
-  font-size: 16px;
-  color: rgba(247,243,237,0.85);
-  margin-bottom: 20px;
-  line-height: 1.8;
-}
-.intro-content .lead {
-  font-family: 'Fraunces', serif;
-  font-size: 20px;
-  color: var(--rice);
-  font-style: italic;
-  margin-bottom: 28px;
-}
-
-/* PROCESS STEPS */
-.process-step {
-  max-width: 1100px;
-  margin: 0 auto 80px;
-}
-.process-step:last-child { margin-bottom: 0; }
-.step-header {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  margin-bottom: 24px;
-}
-.step-number {
-  width: 56px; height: 56px;
-  border-radius: 50%;
-  background: var(--jungle);
-  color: var(--linen);
-  font-family: 'Fraunces', serif;
-  font-size: 24px;
-  font-weight: 700;
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0;
-  border: 2px solid var(--rice);
-}
-.step-header h3 {
-  font-family: 'Fraunces', serif;
-  font-size: clamp(22px, 3vw, 30px);
-  font-weight: 600;
-  color: var(--linen);
-}
-.step-desc {
-  font-size: 15px;
-  color: rgba(247,243,237,0.75);
-  max-width: 700px;
-  margin-bottom: 24px;
-  line-height: 1.7;
-}
-.step-images {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 16px;
-}
-.step-images img {
-  width: 100%;
-  height: 320px;
-  object-fit: cover;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: transform 0.3s;
-}
-.step-images img:hover { transform: scale(1.02); }
-.step-images.three-col {
-  grid-template-columns: repeat(3, 1fr);
-}
-
-/* GALLERY */
-.gallery-grid {
-  max-width: 1100px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-.gallery-grid img {
-  width: 100%;
-  height: 280px;
-  object-fit: cover;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: transform 0.3s, filter 0.3s;
-}
-.gallery-grid img:hover {
-  transform: scale(1.03);
-  filter: brightness(1.1);
-}
-
-/* BENEFITS */
-.benefits-grid {
-  max-width: 1060px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
-}
-.benefit-card {
-  padding: 36px 28px;
-  background: rgba(255,255,255,0.04);
-  border-left: 3px solid var(--rice);
-  border-radius: 2px;
-}
-.benefit-card h3 {
-  font-family: 'Fraunces', serif;
-  font-size: 20px;
-  color: var(--linen);
-  margin-bottom: 12px;
-}
-.benefit-card p {
-  font-size: 14px;
-  color: rgba(247,243,237,0.65);
-  line-height: 1.7;
-}
-
-/* CTA */
-.cta-section {
-  text-align: center;
-  padding: 80px 24px;
-}
-.cta-section h2 {
-  font-family: 'Fraunces', serif;
-  font-size: clamp(24px, 3.5vw, 36px);
-  color: var(--linen);
-  margin-bottom: 16px;
-}
-.cta-section p {
-  font-size: 16px;
-  color: var(--rice);
-  max-width: 600px;
-  margin: 0 auto 32px;
-}
-
-/* FOOTER */
-footer {
-  background: var(--volcanic);
-  color: var(--stone);
-  padding: 60px 24px 32px;
-  font-size: 13px;
-  border-top: 1px solid rgba(168,146,121,0.2);
-}
-.footer-grid {
-  max-width: 1060px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: 40px;
-  margin-bottom: 40px;
-}
-.footer-brand h3 {
-  font-family: 'Fraunces', serif;
-  font-size: 20px;
-  color: var(--linen);
-  margin-bottom: 10px;
-}
-.footer-brand p { font-size: 13px; color: var(--stone); line-height: 1.6; max-width: 300px; }
-.footer-links h4, .footer-contact h4 {
-  font-family: 'Fraunces', serif;
-  font-size: 14px;
-  color: var(--linen);
-  margin-bottom: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-.footer-links ul { list-style: none; }
-.footer-links li { margin-bottom: 8px; }
-.footer-links a, .footer-contact a {
-  color: var(--stone);
-  text-decoration: none;
-  transition: color 0.3s;
-  font-size: 13px;
-}
-.footer-links a:hover, .footer-contact a:hover { color: var(--rice); }
-.footer-contact p { margin-bottom: 8px; font-size: 13px; }
-.footer-bottom {
-  border-top: 1px solid rgba(168,146,121,0.2);
-  padding-top: 24px;
-  text-align: center;
-  font-size: 12px;
-}
-
-/* LIGHTBOX */
-.lightbox {
-  display: none;
-  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-  width: 100%; height: 100%;
-  background: rgba(0,0,0,0.95);
-  z-index: 200;
-  align-items: center; justify-content: center;
-  cursor: pointer;
-}
-.lightbox.active { display: flex; }
-.lightbox img { max-width: 92%; max-height: 92vh; object-fit: contain; }
-
-/* WHATSAPP */
-.whatsapp-float {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 150;
-  width: 56px; height: 56px;
-  border-radius: 50%;
-  background: #25D366;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-  transition: transform 0.3s;
-  text-decoration: none;
-}
-.whatsapp-float:hover { transform: scale(1.1); }
-.whatsapp-float svg { width: 30px; height: 30px; fill: #fff; }
-
-/* RESPONSIVE */
-@media (max-width: 768px) {
-  nav { padding: 14px 20px; }
-  .nav-links { display: none; }
-  .hamburger { display: flex; }
-  .nav-links.open {
-    display: flex; flex-direction: column;
-    position: absolute; top: 56px; right: 16px;
-    background: #1E1E1E;
-    padding: 16px 24px;
-    border-radius: 4px;
-    gap: 12px;
-  }
-  section { padding: 60px 16px; }
-  .step-images { grid-template-columns: 1fr; }
-  .step-images.three-col { grid-template-columns: 1fr; }
-  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-  .benefits-grid { grid-template-columns: 1fr; gap: 20px; }
-  .footer-grid { grid-template-columns: 1fr; gap: 24px; }
-  .step-images img { height: 240px; }
-  .gallery-grid img { height: 200px; }
-}
-@media (max-width: 480px) {
-  .gallery-grid { grid-template-columns: 1fr; }
-}
-</style>
 </head>
 <body>
 
 <!-- NAV -->
-<nav>
-  <a href="index.html" class="nav-logo">SKHB</a>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="index.html#about">About</a></li>
-    <li><a href="index.html#portfolio">Portfolio</a></li>
-    <li><a href="projects/">Projects</a></li>
-    <li><a href="services/">Services</a></li>
-    <li><a href="design-technology.html" class="active">Technology</a></li>
-    <li><a href="blog/">Blog</a></li>
-    <li><a href="index.html#contact">Contact</a></li>
-  </ul>
-  <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
+<header class="site-nav"><div class="bar glass"><a class="logo" href="index.html" aria-label="SKHB Construction home">SKHB</a><ul class="links" id="navLinks"><li><a href="projects/">Work</a></li><li><a href="services/">Services</a></li><li><a href="design-technology.html" class="active" aria-current="page">3D scanning</a></li><li><a href="blog/">Blog</a></li><li><a href="index.html#contact">Contact</a></li></ul><a class="btn-primary nav-cta" href="index.html#contact">Start a project</a><button class="menu-btn" type="button" aria-label="Menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span></button></div></header>
 
-<!-- HERO -->
-<section class="hero">
-  <div>
-    <h1>Design &amp; Technology</h1>
-    <p>Drone, LiDAR &amp; 3D Design</p>
-    <a href="#process" class="btn">See Our Process</a>
+<!-- HERO: auto-playing site > LiDAR scan > 3D model > final build -->
+<section class="seq seq-top" aria-label="From site to LiDAR scan to 3D model to final build">
+  <div class="seq-sticky">
+    <div class="seq-head container">
+      <span class="eyebrow">Drone, LiDAR &amp; 3D Design</span>
+      <h1>Design &amp; Technology</h1>
+    </div>
+    <div class="seq-stage">
+      <img class="seq-layer seq-l0" src="images/design-001.webp" srcset="images/design-001-800.webp 800w, images/design-001.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" alt="3D model of a bar layout drawn before the build" loading="lazy">
+      <canvas class="seq-layer seq-canvas" role="img" aria-label="Animation: a LiDAR scanner on a tripod spins on the existing site, firing laser pulses that bounce back to build a 3D point cloud of the brick arch and terrace, then the 3D model of the new bar, shelving and seating is drawn inside it"></canvas>
+      <img class="seq-layer seq-l2" src="images/design-002.webp" srcset="images/design-002-800.webp 800w, images/design-002.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" alt="A real 3D model overlaid on the LiDAR scan of the site" loading="lazy">
+      <img class="seq-layer seq-l3" src="images/design-005.webp" srcset="images/design-005-800.webp 800w, images/design-005.webp 1280w" sizes="(max-width: 860px) 100vw, 1100px" alt="The finished bar and open kitchen, built to the model" loading="lazy">
+      <span class="seq-line" aria-hidden="true"></span>
+      <span class="seq-hud" aria-hidden="true"></span>
+    </div>
+    <p class="seq-cap" aria-hidden="true"></p>
+    <ol class="seq-steps container">
+      <li><button type="button" class="on" aria-pressed="true"><b>01</b> Site</button><span>We start with your site exactly as it stands today.</span></li>
+      <li><button type="button" aria-pressed="false"><b>02</b> LiDAR scan</button><span>The scanner spins and fires laser pulses. Each one bounces back, and the time it takes gives the distance to the millimetre.</span></li>
+      <li><button type="button" aria-pressed="false"><b>03</b> 3D model</button><span>We design your restaurant in 3D inside the scan, so everything fits the real building.</span></li>
+      <li><button type="button" aria-pressed="false"><b>04</b> Final build</button><span>We build from the 3D model, so the finished room matches the plan.</span></li>
+    </ol>
+    <p class="seq-cta"><a class="btn" href="#process">See our process</a></p>
   </div>
 </section>
 
@@ -428,8 +82,8 @@ footer {
     </div>
     <p class="step-desc">The LiDAR scanner is brought on site to capture the entire space in high-resolution 3D. It sits on a tripod and rotates, firing millions of laser points to map every surface, corner and obstacle with millimetre precision. Multiple scan positions ensure complete coverage; nothing is missed.</p>
     <div class="step-images">
-      <img src="images/design-007.jpg" alt="LiDAR scanner on tripod outside Smokey Kudu restaurant" loading="lazy" onclick="openLightbox(this.src)">
-      <img src="images/design-008.jpg" alt="LiDAR scanner scanning behind a bar, capturing bottle shelves" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/design-007.webp" srcset="images/design-007-800.webp 800w, images/design-007.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="LiDAR scanner on tripod outside Smokey Kudu restaurant" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/design-008.webp" srcset="images/design-008-800.webp 800w, images/design-008.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="LiDAR scanner scanning behind a bar, capturing bottle shelves" loading="lazy" onclick="openLightbox(this.src)">
     </div>
   </div>
 
@@ -452,9 +106,9 @@ footer {
     </div>
     <p class="step-desc">Using the point cloud as a foundation, we build accurate 3D models in SketchUp, designing the bar, kitchen, seating and every detail within the real dimensions of your space. We then overlay the design onto the LiDAR data, so you can see exactly how the finished restaurant will look inside the actual building. Changes are made digitally, not on site.</p>
     <div class="step-images three-col">
-      <img src="images/design-001.jpg" alt="SketchUp 3D model showing bar layout with floor plan" loading="lazy" onclick="openLightbox(this.src)">
-      <img src="images/design-002.jpg" alt="SketchUp model overlaid with LiDAR point cloud data" loading="lazy" onclick="openLightbox(this.src)">
-      <img src="images/design-003.jpg" alt="Full LiDAR overlay with SketchUp design showing brick arches" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/design-001.webp" srcset="images/design-001-800.webp 800w, images/design-001.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="SketchUp 3D model showing bar layout with floor plan" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/design-002.webp" srcset="images/design-002-800.webp 800w, images/design-002.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="SketchUp model overlaid with LiDAR point cloud data" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/design-003.webp" srcset="images/design-003-800.webp 800w, images/design-003.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Full LiDAR overlay with SketchUp design showing brick arches" loading="lazy" onclick="openLightbox(this.src)">
     </div>
   </div>
 
@@ -466,9 +120,9 @@ footer {
     </div>
     <p class="step-desc">Then we build it. Because the planning was precise, the construction is precise. What you saw in the 3D model is what you get in reality: a finished restaurant that matches the design, delivered on time and on budget.</p>
     <div class="step-images three-col">
-      <img src="images/design-004.jpg" alt="Finished restaurant bar with terrazzo counter, arched wine shelving and chandelier" loading="lazy" onclick="openLightbox(this.src)">
-      <img src="images/design-005.jpg" alt="Finished restaurant open kitchen with tiled bar counter and wine shelving" loading="lazy" onclick="openLightbox(this.src)">
-      <img src="images/design-006.jpg" alt="Finished restaurant wider angle showing arched ceiling, chandelier and full bar" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/design-004.webp" srcset="images/design-004-800.webp 800w, images/design-004.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Finished restaurant bar with terrazzo counter, arched wine shelving and chandelier" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/design-005.webp" srcset="images/design-005-800.webp 800w, images/design-005.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Finished restaurant open kitchen with tiled bar counter and wine shelving" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/design-006.webp" srcset="images/design-006-800.webp 800w, images/design-006.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Finished restaurant wider angle showing arched ceiling, chandelier and full bar" loading="lazy" onclick="openLightbox(this.src)">
     </div>
   </div>
 </section>
@@ -481,12 +135,12 @@ footer {
     <div class="line"></div>
   </div>
   <div class="gallery-grid">
-    <img src="images/lidar-007.jpg" alt="LiDAR scan of large interior venue with stage area" loading="lazy" onclick="openLightbox(this.src)">
-    <img src="images/lidar-009.jpg" alt="LiDAR point cloud of bar area, tables and kitchen from above" loading="lazy" onclick="openLightbox(this.src)">
-    <img src="images/lidar-005.jpg" alt="LiDAR scan of ceiling structure showing beams and lighting rig" loading="lazy" onclick="openLightbox(this.src)">
-    <img src="images/lidar-004.jpg" alt="LiDAR scan of outdoor venue with structure" loading="lazy" onclick="openLightbox(this.src)">
-    <img src="images/lidar-011.jpg" alt="LiDAR point cloud — bar counter detail scan" loading="lazy" onclick="openLightbox(this.src)">
-    <img src="images/lidar-012.jpg" alt="LiDAR point cloud — full floor plan aerial view with measurements" loading="lazy" onclick="openLightbox(this.src)">
+    <img src="images/lidar-007.webp" srcset="images/lidar-007-800.webp 800w, images/lidar-007.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="LiDAR scan of large interior venue with stage area" loading="lazy" onclick="openLightbox(this.src)">
+    <img src="images/lidar-009.webp" srcset="images/lidar-009-800.webp 800w, images/lidar-009.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="LiDAR point cloud of bar area, tables and kitchen from above" loading="lazy" onclick="openLightbox(this.src)">
+    <img src="images/lidar-005.webp" srcset="images/lidar-005-800.webp 800w, images/lidar-005.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="LiDAR scan of ceiling structure showing beams and lighting rig" loading="lazy" onclick="openLightbox(this.src)">
+    <img src="images/lidar-004.webp" srcset="images/lidar-004-800.webp 800w, images/lidar-004.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="LiDAR scan of outdoor venue with structure" loading="lazy" onclick="openLightbox(this.src)">
+    <img src="images/lidar-011.webp" srcset="images/lidar-011-800.webp 800w, images/lidar-011.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="LiDAR point cloud — bar counter detail scan" loading="lazy" onclick="openLightbox(this.src)">
+    <img src="images/lidar-012.webp" srcset="images/lidar-012-800.webp 800w, images/lidar-012.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="LiDAR point cloud — full floor plan aerial view with measurements" loading="lazy" onclick="openLightbox(this.src)">
   </div>
 </section>
 
@@ -501,22 +155,22 @@ footer {
   </div>
 
   <div style="max-width:1100px;margin:0 auto 50px;padding:0 30px;">
-    <h3 style="font-family:'Fraunces',serif;color:var(--rice);font-size:20px;margin-bottom:10px;">Tanqueray Terrace — Vinegar Yard</h3>
+    <h3 style="color:var(--rice);font-size:20px;margin-bottom:10px;">Tanqueray Terrace — Vinegar Yard</h3>
     <p style="color:#aaa;margin-bottom:20px;">3D renders of the outdoor bar activation: pergola, floral wall feature, and branded bar counter. Designed and built by SKHB.</p>
     <div class="gallery-grid">
-      <img src="images/design-tanqueray-002.jpg" alt="Tanqueray Terrace 3D render — alternate angle" loading="lazy" onclick="openLightbox(this.src)">
-      <img src="images/design-tanqueray-003.jpg" alt="Tanqueray Terrace 3D render — aerial view of pergola" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/design-tanqueray-002.webp" srcset="images/design-tanqueray-002-800.webp 800w, images/design-tanqueray-002.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Tanqueray Terrace 3D render — alternate angle" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/design-tanqueray-003.webp" srcset="images/design-tanqueray-003-800.webp 800w, images/design-tanqueray-003.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Tanqueray Terrace 3D render — aerial view of pergola" loading="lazy" onclick="openLightbox(this.src)">
     </div>
   </div>
 
   <div style="max-width:1100px;margin:0 auto;padding:0 30px;">
-    <h3 style="font-family:'Fraunces',serif;color:var(--rice);font-size:20px;margin-bottom:10px;">The Merchant — Beer Garden &amp; Terrace</h3>
+    <h3 style="color:var(--rice);font-size:20px;margin-bottom:10px;">The Merchant — Beer Garden &amp; Terrace</h3>
     <p style="color:#aaa;margin-bottom:20px;">Complete outdoor dining and beer garden design: pergola structure, landscaping, sail shades, planters, and waterside terrace seating.</p>
     <div class="gallery-grid">
-      <img src="images/design-merchant-003.jpg" alt="The Merchant 3D render — under pergola seating" loading="lazy" onclick="openLightbox(this.src)">
-      <img src="images/design-merchant-005.jpg" alt="The Merchant 3D render — sail shade seating area" loading="lazy" onclick="openLightbox(this.src)">
-      <img src="images/design-merchant-006.jpg" alt="The Merchant 3D render — full terrace with landscaping" loading="lazy" onclick="openLightbox(this.src)">
-      <img src="images/design-merchant-007.jpg" alt="The Merchant 3D render — aerial overview" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/design-merchant-003.webp" srcset="images/design-merchant-003-800.webp 800w, images/design-merchant-003.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="The Merchant 3D render — under pergola seating" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/design-merchant-005.webp" srcset="images/design-merchant-005-800.webp 800w, images/design-merchant-005.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="The Merchant 3D render — sail shade seating area" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/design-merchant-006.webp" srcset="images/design-merchant-006-800.webp 800w, images/design-merchant-006.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="The Merchant 3D render — full terrace with landscaping" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/design-merchant-007.webp" srcset="images/design-merchant-007-800.webp 800w, images/design-merchant-007.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="The Merchant 3D render — aerial overview" loading="lazy" onclick="openLightbox(this.src)">
     </div>
   </div>
 </section>
@@ -536,27 +190,27 @@ footer {
   </div>
 
   <div style="max-width:1100px;margin:0 auto 40px;padding:0 30px;">
-    <h3 style="font-family:'Fraunces',serif;color:var(--rice);font-size:18px;margin-bottom:16px;">Our Equipment</h3>
+    <h3 style="color:var(--rice);font-size:18px;margin-bottom:16px;">Our Equipment</h3>
     <div class="gallery-grid">
-      <img src="images/drone-inspire-001.jpg" alt="DJI Inspire 2 drone with camera" loading="lazy" onclick="openLightbox(this.src)">
-      <img src="images/drone-pilot-001.jpg" alt="Drone pilot preparing Sky Edge 360 heavy-lift drone" loading="lazy" onclick="openLightbox(this.src)">
-      <img src="images/drone-skyedge-001.jpg" alt="Sky Edge 360 drone ready for survey" loading="lazy" onclick="openLightbox(this.src)">
-      <img src="images/drone-flight-002.jpg" alt="Sky Edge 360 drone flight with pilot team in desert" loading="lazy" onclick="openLightbox(this.src)">
-      <img src="images/drone-pilot-002.jpg" alt="Drone pilot controlling heavy-lift drone in UK countryside" loading="lazy" onclick="openLightbox(this.src)">
-      <img src="images/drone-pilot-003.jpg" alt="DJI Inspire drone demonstration" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/drone-inspire-001.webp" srcset="images/drone-inspire-001-800.webp 800w, images/drone-inspire-001.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="DJI Inspire 2 drone with camera" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/drone-pilot-001.webp" srcset="images/drone-pilot-001-800.webp 800w, images/drone-pilot-001.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Drone pilot preparing Sky Edge 360 heavy-lift drone" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/drone-skyedge-001.webp" srcset="images/drone-skyedge-001-800.webp 800w, images/drone-skyedge-001.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Sky Edge 360 drone ready for survey" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/drone-flight-002.webp" srcset="images/drone-flight-002-800.webp 800w, images/drone-flight-002.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Sky Edge 360 drone flight with pilot team in desert" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/drone-pilot-002.webp" srcset="images/drone-pilot-002-800.webp 800w, images/drone-pilot-002.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Drone pilot controlling heavy-lift drone in UK countryside" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/drone-pilot-003.webp" srcset="images/drone-pilot-003-800.webp 800w, images/drone-pilot-003.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="DJI Inspire drone demonstration" loading="lazy" onclick="openLightbox(this.src)">
     </div>
   </div>
 
   <div style="max-width:1100px;margin:0 auto;padding:0 30px;">
-    <h3 style="font-family:'Fraunces',serif;color:var(--rice);font-size:18px;margin-bottom:16px;">Photogrammetry 3D Models</h3>
+    <h3 style="color:var(--rice);font-size:18px;margin-bottom:16px;">Photogrammetry 3D Models</h3>
     <p style="color:#aaa;margin-bottom:16px;">Hundreds of overlapping drone photographs processed into millimetre-accurate 3D models, used for site analysis, measurements, and construction planning.</p>
     <div class="gallery-grid">
-      <img src="images/drone-survey-001.jpg" alt="Drone photogrammetry 3D model — farmstead aerial survey" loading="lazy" onclick="openLightbox(this.src)">
-      <img src="images/drone-survey-002.jpg" alt="Drone photogrammetry 3D model — rural site from alternate angle" loading="lazy" onclick="openLightbox(this.src)">
-      <img src="images/drone-survey-003.jpg" alt="Drone photogrammetry — London streetscape with camera positions" loading="lazy" onclick="openLightbox(this.src)">
-      <img src="images/drone-survey-004.jpg" alt="Drone photogrammetry — historic town centre aerial 3D model" loading="lazy" onclick="openLightbox(this.src)">
-      <img src="images/drone-survey-005.jpg" alt="Drone photogrammetry — cathedral and town square 3D model" loading="lazy" onclick="openLightbox(this.src)">
-      <img src="images/drone-survey-006.jpg" alt="Drone photogrammetry — castle 3D model with measurements" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/drone-survey-001.webp" srcset="images/drone-survey-001-800.webp 800w, images/drone-survey-001.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Drone photogrammetry 3D model — farmstead aerial survey" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/drone-survey-002.webp" srcset="images/drone-survey-002-800.webp 800w, images/drone-survey-002.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Drone photogrammetry 3D model — rural site from alternate angle" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/drone-survey-003.webp" srcset="images/drone-survey-003-800.webp 800w, images/drone-survey-003.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Drone photogrammetry — London streetscape with camera positions" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/drone-survey-004.webp" srcset="images/drone-survey-004-800.webp 800w, images/drone-survey-004.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Drone photogrammetry — historic town centre aerial 3D model" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/drone-survey-005.webp" srcset="images/drone-survey-005-800.webp 800w, images/drone-survey-005.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Drone photogrammetry — cathedral and town square 3D model" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/drone-survey-006.webp" srcset="images/drone-survey-006-800.webp 800w, images/drone-survey-006.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Drone photogrammetry — castle 3D model with measurements" loading="lazy" onclick="openLightbox(this.src)">
     </div>
   </div>
 </section>
@@ -575,11 +229,11 @@ footer {
     <!-- Pair 1: Wireframe → Photorealistic (close-up) -->
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:30px;">
       <div>
-        <img src="images/pipeline-wireframe.jpg" alt="Wireframe 3D model — structural geometry view" loading="lazy" onclick="openLightbox(this.src)" style="width:100%;height:300px;object-fit:cover;cursor:pointer;">
+        <img src="images/pipeline-wireframe.webp" srcset="images/pipeline-wireframe-800.webp 800w, images/pipeline-wireframe.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Wireframe 3D model — structural geometry view" loading="lazy" onclick="openLightbox(this.src)" style="width:100%;height:300px;object-fit:cover;cursor:pointer;">
         <p style="color:var(--rice);font-size:12px;text-align:center;margin-top:10px;text-transform:uppercase;letter-spacing:1px;">Wireframe — 3D Geometry</p>
       </div>
       <div>
-        <img src="images/pipeline-render-vase.jpg" alt="Photorealistic render — final materials and lighting" loading="lazy" onclick="openLightbox(this.src)" style="width:100%;height:300px;object-fit:cover;cursor:pointer;">
+        <img src="images/pipeline-render-vase.webp" srcset="images/pipeline-render-vase-800.webp 800w, images/pipeline-render-vase.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Photorealistic render — final materials and lighting" loading="lazy" onclick="openLightbox(this.src)" style="width:100%;height:300px;object-fit:cover;cursor:pointer;">
         <p style="color:var(--rice);font-size:12px;text-align:center;margin-top:10px;text-transform:uppercase;letter-spacing:1px;">Final Render — Photorealistic</p>
       </div>
     </div>
@@ -587,11 +241,11 @@ footer {
     <!-- Pair 2: Clay → Photorealistic (close-up) -->
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:30px;">
       <div>
-        <img src="images/pipeline-clay-vase.jpg" alt="Clay render — form and lighting without materials" loading="lazy" onclick="openLightbox(this.src)" style="width:100%;height:300px;object-fit:cover;cursor:pointer;">
+        <img src="images/pipeline-clay-vase.webp" srcset="images/pipeline-clay-vase-800.webp 800w, images/pipeline-clay-vase.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Clay render — form and lighting without materials" loading="lazy" onclick="openLightbox(this.src)" style="width:100%;height:300px;object-fit:cover;cursor:pointer;">
         <p style="color:var(--rice);font-size:12px;text-align:center;margin-top:10px;text-transform:uppercase;letter-spacing:1px;">Clay Render — Form &amp; Light</p>
       </div>
       <div>
-        <img src="images/pipeline-render-vase.jpg" alt="Photorealistic render — final materials and lighting" loading="lazy" onclick="openLightbox(this.src)" style="width:100%;height:300px;object-fit:cover;cursor:pointer;">
+        <img src="images/pipeline-render-vase.webp" srcset="images/pipeline-render-vase-800.webp 800w, images/pipeline-render-vase.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Photorealistic render — final materials and lighting" loading="lazy" onclick="openLightbox(this.src)" style="width:100%;height:300px;object-fit:cover;cursor:pointer;">
         <p style="color:var(--rice);font-size:12px;text-align:center;margin-top:10px;text-transform:uppercase;letter-spacing:1px;">Final Render — Photorealistic</p>
       </div>
     </div>
@@ -599,18 +253,18 @@ footer {
     <!-- Pair 3: SketchUp → Photorealistic (living room) -->
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
       <div>
-        <img src="images/pipeline-sketchup-lounge.jpg" alt="SketchUp 3D model — living room layout" loading="lazy" onclick="openLightbox(this.src)" style="width:100%;height:300px;object-fit:cover;cursor:pointer;">
+        <img src="images/pipeline-sketchup-lounge.webp" srcset="images/pipeline-sketchup-lounge-800.webp 800w, images/pipeline-sketchup-lounge.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="SketchUp 3D model — living room layout" loading="lazy" onclick="openLightbox(this.src)" style="width:100%;height:300px;object-fit:cover;cursor:pointer;">
         <p style="color:var(--rice);font-size:12px;text-align:center;margin-top:10px;text-transform:uppercase;letter-spacing:1px;">SketchUp — 3D Model</p>
       </div>
       <div>
-        <img src="images/pipeline-render-lounge.jpg" alt="Photorealistic render — finished living room visualisation" loading="lazy" onclick="openLightbox(this.src)" style="width:100%;height:300px;object-fit:cover;cursor:pointer;">
+        <img src="images/pipeline-render-lounge.webp" srcset="images/pipeline-render-lounge-800.webp 800w, images/pipeline-render-lounge.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Photorealistic render — finished living room visualisation" loading="lazy" onclick="openLightbox(this.src)" style="width:100%;height:300px;object-fit:cover;cursor:pointer;">
         <p style="color:var(--rice);font-size:12px;text-align:center;margin-top:10px;text-transform:uppercase;letter-spacing:1px;">Final Render — Photorealistic</p>
       </div>
     </div>
 
     <!-- Standalone: Material detail -->
     <div style="margin-top:30px;max-width:800px;margin-left:auto;margin-right:auto;">
-      <img src="images/pipeline-metal-detail.jpg" alt="Reflective metal material render — surface detail and light interaction" loading="lazy" onclick="openLightbox(this.src)" style="width:100%;height:350px;object-fit:cover;cursor:pointer;">
+      <img src="images/pipeline-metal-detail.webp" srcset="images/pipeline-metal-detail-800.webp 800w, images/pipeline-metal-detail.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Reflective metal material render — surface detail and light interaction" loading="lazy" onclick="openLightbox(this.src)" style="width:100%;height:350px;object-fit:cover;cursor:pointer;">
       <p style="color:var(--rice);font-size:12px;text-align:center;margin-top:10px;text-transform:uppercase;letter-spacing:1px;">Material Detail — Reflective Surfaces</p>
     </div>
   </div>
@@ -625,13 +279,13 @@ footer {
   </div>
 
   <div style="max-width:1100px;margin:0 auto 50px;padding:0 30px;">
-    <h3 style="font-family:'Fraunces',serif;color:var(--rice);font-size:20px;margin-bottom:10px;">Little Kudu — Wine Unit</h3>
+    <h3 style="color:var(--rice);font-size:20px;margin-bottom:10px;">Little Kudu — Wine Unit</h3>
     <p style="color:#aaa;margin-bottom:20px;">A-NRD's design drawings translated into the finished wine unit by SKHB. From technical drawing to built reality.</p>
     <div class="gallery-grid">
-      <img src="images/design-001.jpg" alt="Little Kudu — SketchUp 3D model with floor plan" loading="lazy" onclick="openLightbox(this.src)">
-      <img src="images/design-002.jpg" alt="Little Kudu — SketchUp model with LiDAR overlay" loading="lazy" onclick="openLightbox(this.src)">
-      <img src="images/design-003.jpg" alt="Little Kudu — full LiDAR scan with 3D model overlay" loading="lazy" onclick="openLightbox(this.src)">
-      <img src="images/design-006.jpg" alt="Little Kudu — full interior with chandelier" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/design-001.webp" srcset="images/design-001-800.webp 800w, images/design-001.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Little Kudu — SketchUp 3D model with floor plan" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/design-002.webp" srcset="images/design-002-800.webp 800w, images/design-002.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Little Kudu — SketchUp model with LiDAR overlay" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/design-003.webp" srcset="images/design-003-800.webp 800w, images/design-003.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Little Kudu — full LiDAR scan with 3D model overlay" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/design-006.webp" srcset="images/design-006-800.webp 800w, images/design-006.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Little Kudu — full interior with chandelier" loading="lazy" onclick="openLightbox(this.src)">
     </div>
   </div>
 </section>
@@ -675,38 +329,18 @@ footer {
 <section class="cta-section bg-jungle">
   <h2>See How Technology-Driven Construction<br>Can Transform Your Next Project</h2>
   <p>Whether you are planning a new restaurant or renovating an existing space, our LiDAR scanning and 3D design process ensures precision from the very first step.</p>
-  <a href="index.html#contact" class="btn">Get In Touch</a>
+  <a href="index.html#contact" class="btn">Start a project</a>
 </section>
 
 <!-- FOOTER -->
-<footer>
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <h3>SKHB</h3>
-      <p>Building restaurants worth returning to. London's specialist restaurant construction and fit-out company.</p>
-    </div>
-    <div class="footer-links">
-      <h4>Quick Links</h4>
-      <ul>
-        <li><a href="index.html#about">About</a></li>
-        <li><a href="index.html#portfolio">Portfolio</a></li>
-        <li><a href="projects/">Projects</a></li>
-        <li><a href="services/">Services</a></li>
-        <li><a href="design-technology.html">Design &amp; Technology</a></li>
-        <li><a href="blog/">Blog</a></li>
-        <li><a href="index.html#contact">Contact</a></li>
-      </ul>
-    </div>
-    <div class="footer-contact">
-      <h4>Get In Touch</h4>
-      <p><a href="mailto:sununu@skhb.co.uk">sununu@skhb.co.uk</a></p>
-      <p><a href="tel:+447791112982">07791 112982</a></p><p><a href="https://wa.me/447791112982">WhatsApp</a></p>
-      <p style="margin-top:12px;color:var(--stone);font-style:italic">London, UK</p>
-    </div>
+<footer class="site-footer">
+  <div class="cols">
+    <div><a class="brand" href="index.html">SKHB</a><p>Restaurant and bar construction and fit-out across London. Every trade in-house, one team from start to finish.</p></div>
+    <div><h4>Explore</h4><ul><li><a href="projects/">Work</a></li><li><a href="services/">Services</a></li><li><a href="design-technology.html">3D scanning</a></li><li><a href="blog/">Blog</a></li><li><a href="areas/">Areas</a></li></ul></div>
+    <div><h4>Services</h4><ul><li><a href="services/full-builds.html">Full builds</a></li><li><a href="services/kitchen-fit-outs.html">Kitchen fit-outs</a></li><li><a href="services/bar-construction.html">Bars</a></li><li><a href="services/renovations.html">Renovations</a></li><li><a href="services/joinery-furniture.html">Joinery</a></li><li><a href="services/maintenance.html">Maintenance</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="tel:+447791112982">07791 112982</a></li><li><a href="https://wa.me/447791112982">WhatsApp</a></li><li><a href="mailto:sununu@skhb.co.uk">sununu@skhb.co.uk</a></li><li>London, UK</li></ul></div>
   </div>
-  <div class="footer-bottom">
-    <p>&copy; 2026 SKHB Construction Ltd. All rights reserved.</p>
-  </div>
+  <div class="bottom"><span>&copy; 2026 SKHB Construction Ltd</span><span>Fully insured</span></div>
 </footer>
 
 <!-- WHATSAPP BUTTON -->
@@ -735,5 +369,7 @@ document.querySelectorAll('.nav-links a').forEach(a => {
 });
 </script>
 
+<script src="assets/site.js" defer></script>
+<script src="assets/scan.js" defer></script>
 </body>
 </html>
