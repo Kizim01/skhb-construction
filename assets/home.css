@@ -215,3 +215,14 @@
 .area-list li:has(a) { border-color: rgba(255,255,255,0.22); background: rgba(255,255,255,0.09); }
 .area-list li:has(a):hover { background: rgba(255,255,255,0.16); }
 .areas .center-link { text-align: center; margin-top: 28px; }
+
+/* Projects strip, script-driven: transform glide instead of native scrolling */
+.work-grid.is-marquee { display: block; overflow: hidden; scroll-snap-type: none; padding: 0; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
+.work-grid.is-marquee.dragging { cursor: grabbing; }
+.work-track { display: flex; gap: 16px; width: max-content; will-change: transform; backface-visibility: hidden; }
+.work-grid.is-marquee .tile { scroll-snap-align: none; }
+.work-grid.is-marquee .tile img { -webkit-user-drag: none; pointer-events: none; }
+@media (max-width: 860px) {
+  .work-grid.is-marquee { display: block; padding: 0; }
+  .work-track { gap: 10px; }
+}
