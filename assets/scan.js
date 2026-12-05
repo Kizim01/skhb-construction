@@ -20,7 +20,7 @@
   function ease(v) { return v * v * (3 - 2 * v); }
 
   // The existing site, after the real one: a terrace with a low wall, and a bar area under a brick arch
-  var VX0 = 6.5, VX1 = 12, VZ = 4.2, SPR = 2.3, RISE = 2.0, VC = (VX0 + VX1) / 2, VA = (VX1 - VX0) / 2;
+  var VX0 = 6.5, VX1 = 12, VZ = 4.2, SPR = 2.5, RISE = 1.6, VC = (VX0 + VX1) / 2, VA = (VX1 - VX0) / 2;
   function archY(x) { var u = (x - VC) / VA; return SPR + RISE * Math.sqrt(Math.max(0, 1 - u * u)); }
   function build() {
     pts = [];
@@ -39,6 +39,8 @@
     area(1.3 * SPR, function () { add(VX0, rnd(0, SPR), rnd(0, 1.3), 1); });
     area(5.5 * 3.6, function () { var x = rnd(VX0, VX1), y = rnd(0, SPR + RISE); if (y < archY(x)) add(x, y, 0, 1); });
     area(8.6 * VZ * 1.25, function () { var th = rnd(0, Math.PI); add(VC - VA * Math.cos(th), SPR + RISE * Math.sin(th), rnd(0, VZ), 2); });
+    area(0.7 * 4.6, function () { add(rnd(5.8, VX0), rnd(0, 4.6), 0.9, 2); });
+    area(0.9 * 4.6, function () { add(5.8, rnd(0, 4.6), rnd(0, 0.9), 2); });
     pts.sort(function (a, b) { return a.c - b.c; });
   }
 
@@ -55,11 +57,12 @@
   var rounds = [[1.9, 4.3, 0.42], [3.7, 4.5, 0.42], [1.8, 6.3, 0.42], [3.6, 6.5, 0.42], [5.3, 5.5, 0.42],
     [7.4, 2.5, 0.17], [8.1, 2.5, 0.17], [8.8, 4.3, 0.17], [9.6, 4.3, 0.17], [10.4, 4.3, 0.17], [8.4, 3.5, 0.17]];
 
-  var OX = 0, OY = 0, cph = 1, sph = 0, el = 0.58, ce = Math.cos(el), se = Math.sin(el);
+  var OX = 0, OY = 0, CAM = 20, PH0 = 0.14, cph = 1, sph = 0, el = 0.5, ce = Math.cos(el), se = Math.sin(el);
   function P(x, y, z) {
     var dx = x - 6.2, dz = z - 4.0;
     var xr = dx * cph - dz * sph, zr = dx * sph + dz * cph;
-    return [OX + xr * S, OY + (zr * se - y * ce) * S];
+    var f = CAM / (CAM - (zr * ce + y * se));
+    return [OX + xr * f * S, OY + (zr * se - y * ce) * f * S];
   }
   function line(a, b) { var A = P(a[0], a[1], a[2]), B = P(b[0], b[1], b[2]); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); }
   function poly(a) { ctx.beginPath(); ctx.moveTo(a[0][0], a[0][1]); for (var i = 1; i < a.length; i++) ctx.lineTo(a[i][0], a[i][1]); ctx.closePath(); }
@@ -76,9 +79,9 @@
     W = r.width; H = r.height;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     // Fit the whole site into the stage at the middle camera angle
-    S = 1; OX = 0; OY = 0; cph = Math.cos(-0.42); sph = Math.sin(-0.42);
+    S = 1; OX = 0; OY = 0; cph = Math.cos(PH0); sph = Math.sin(PH0);
     var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-    [[0, 0, 2.5], [0, 0, 8], [VX0, 0, 8], [VX1, 0, 6.5], [VX1, 0, 0], [VX0, 0, 0], [0, 1.1, 2.5], [VX0, SPR, 0], [VX1, SPR, 0], [VC, SPR + RISE, 0], [VC + 1.5, SPR + RISE * 0.85, 0], [VC, SPR + RISE, VZ]].forEach(function (k) {
+    [[0, 0, 2.5], [0, 0, 8], [VX0, 0, 8], [VX1, 0, 6.5], [VX1, 0, 0], [VX0, 0, 0], [0, 1.1, 2.5], [VX0, SPR, 0], [VX1, SPR, 0], [VC, SPR + RISE, 0], [VC + 1.5, SPR + RISE * 0.85, 0], [VC, SPR + RISE, VZ], [5.8, 4.6, 0]].forEach(function (k) {
       var q = P(k[0], k[1], k[2]); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]);
     });
     var top = W < 500 ? 40 : 24;
@@ -90,7 +93,7 @@
   function draw(now) {
     var t = now / 1000;
     var scan = clamp((T - 2.5) / 8), model = clamp((T - 12) / 4.6);
-    var ph = -0.5 + T / END * 0.16;
+    var ph = PH0 - 0.05 + T / END * 0.1;
     cph = Math.cos(ph); sph = Math.sin(ph);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     var g = ctx.createRadialGradient(W / 2, H * 0.55, 0, W / 2, H * 0.55, Math.max(W, H) * 0.75);
@@ -106,6 +109,7 @@
     line([0, 1.1, 2.5], [0, 1.1, 8]); line([0, 1.1, 2.5], [5.4, 1.1, 2.5]); line([0, 0, 2.5], [0, 1.1, 2.5]); line([0, 0, 8], [0, 1.1, 8]); line([5.4, 0, 2.5], [5.4, 1.1, 2.5]);
     line([VX0, 0, 0], [VX0, SPR, 0]); line([VX1, 0, 0], [VX1, SPR, 0]); line([VX1, 0, VZ], [VX1, SPR, VZ]); line([VX0, 0, 1.3], [VX0, SPR, 1.3]);
     line([VX0, SPR, 0], [VX0, SPR, VZ]); line([VX1, SPR, 0], [VX1, SPR, VZ]); line([VC, SPR + RISE, 0], [VC, SPR + RISE, VZ]);
+    line([5.8, 0, 0.9], [5.8, 4.6, 0.9]); line([VX0, SPR, 0.9], [VX0, 4.6, 0.9]); line([5.8, 4.6, 0.9], [VX0, 4.6, 0.9]); line([5.8, 4.6, 0.9], [5.8, 4.6, 0]); line([5.8, 0, 0.9], [VX0, 0, 0.9]);
     arc(0, VX0, VX1, SPR, RISE, 1); arc(VZ, VX0, VX1, SPR, RISE, 1); arc(VZ / 2, VX0, VX1, SPR, RISE, 1);
     ctx.stroke();
 
