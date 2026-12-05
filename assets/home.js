@@ -109,3 +109,35 @@
     update();
   }
 })();
+
+// Projects strip: arrows and gentle auto-scroll that pauses when touched
+(function () {
+  var strip = document.querySelector('.work-grid');
+  if (!strip) return;
+  function step(dir) {
+    var tile = strip.querySelector('.tile:not(.hide)');
+    if (!tile) return;
+    var w = tile.getBoundingClientRect().width + parseFloat(getComputedStyle(strip).columnGap || 16);
+    var max = strip.scrollWidth - strip.clientWidth;
+    if (dir > 0 && strip.scrollLeft >= max - 8) strip.scrollTo({ left: 0, behavior: 'smooth' });
+    else if (dir < 0 && strip.scrollLeft <= 8) strip.scrollTo({ left: max, behavior: 'smooth' });
+    else strip.scrollBy({ left: dir * w, behavior: 'smooth' });
+  }
+  var pausedUntil = 0;
+  function pause(ms) { pausedUntil = Date.now() + (ms || 7000); }
+  document.querySelectorAll('.arrow[data-dir]').forEach(function (b) {
+    b.addEventListener('click', function () { pause(); step(+b.dataset.dir); });
+  });
+  ['pointerdown', 'touchstart', 'wheel', 'keydown', 'focusin'].forEach(function (ev) {
+    strip.addEventListener(ev, function () { pause(); }, { passive: true });
+  });
+  strip.addEventListener('mouseenter', function () { pause(600000); });
+  strip.addEventListener('mouseleave', function () { pause(1500); });
+  document.querySelectorAll('.chip[data-filter]').forEach(function (c) {
+    c.addEventListener('click', function () { pause(); strip.scrollTo({ left: 0, behavior: 'smooth' }); });
+  });
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  var visible = false;
+  new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.35 }).observe(strip);
+  setInterval(function () { if (visible && !document.hidden && Date.now() > pausedUntil) step(1); }, 3200);
+})();
