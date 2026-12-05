@@ -1,66 +1,73 @@
-// Home page LiDAR sequence: site > scan > point cloud > 3D model, drawn on a canvas and driven by scroll
+// Home page LiDAR sequence: site > LiDAR scan > 3D model > final build.
+// Plays through on its own while on screen; the step buttons jump to any step.
 (function () {
-  var cv = document.querySelector('.seq-canvas');
-  if (!cv || !cv.getContext || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var hud = document.querySelector('.seq-hud');
+  var seq = document.querySelector('.seq');
+  var cv = seq && seq.querySelector('.seq-canvas');
+  if (!cv || !cv.getContext) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hud = seq.querySelector('.seq-hud'), cap = seq.querySelector('.seq-cap');
+  var btns = [].slice.call(seq.querySelectorAll('.seq-steps button'));
   var ctx = cv.getContext('2d');
   var W = 0, H = 0, S = 1, dpr = 1;
-  var RX = 10, RZ = 7, RH = 3.2, PLAT = 7.5, PH = 0.25;
-  var SC = { x: 4.2, y: 1.5, z: 3.9 };
-  var A0 = Math.PI * 0.75;
-  var pts = [], p = 0, visible = false, running = false, label = null, lastHud = '';
-  var pulse = { t0: 0, pt: null };
+  var START = [0, 2.5, 12, 21.5], END = 27, STILL = [2.4, 10.4, 17.3, 26];
+  var T = 0, last = 0, visible = false, running = false, lastHud = '', active = -1;
+  var SC = { x: 6.0, y: 1.5, z: 4.9 }, A0 = Math.PI * 0.6;
+  var pts = [], pulse = { t0: 0, pt: null };
+  seq.classList.add('seq-live');
 
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function clamp(v) { return Math.max(0, Math.min(1, v)); }
   function ease(v) { return v * v * (3 - 2 * v); }
 
-  // Existing shell: floor, raised platform, three walls and two columns
-  var cols = [{ x0: 7.15, x1: 7.5, z0: 2.2, z1: 2.55 }, { x0: 7.15, x1: 7.5, z0: 4.6, z1: 4.95 }];
+  // The existing site, after the real one: a terrace with a low wall, and a bar area under a brick arch
+  var VX0 = 6.5, VX1 = 12, VZ = 4.2, SPR = 2.3, RISE = 2.0, VC = (VX0 + VX1) / 2, VA = (VX1 - VX0) / 2;
+  function archY(x) { var u = (x - VC) / VA; return SPR + RISE * Math.sqrt(Math.max(0, 1 - u * u)); }
   function build() {
     pts = [];
-    var dens = window.innerWidth < 700 ? 20 : 38;
-    function add(x, y, z) {
+    var dens = window.innerWidth < 700 ? 15 : 26;
+    function add(x, y, z, c) {
       var az = Math.atan2(z - SC.z, x - SC.x) - A0;
       az = ((az % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-      pts.push({ x: x, y: y, z: z, az: az / (2 * Math.PI), d: Math.sqrt(Math.pow(x - SC.x, 2) + Math.pow(y - SC.y, 2) + Math.pow(z - SC.z, 2)) });
+      pts.push({ x: x, y: y, z: z, c: c, az: az / (2 * Math.PI), d: Math.sqrt(Math.pow(x - SC.x, 2) + Math.pow(y - SC.y, 2) + Math.pow(z - SC.z, 2)) });
     }
-    function rect(n, f) { for (var i = 0; i < n * dens; i++) f(); }
-    rect(PLAT * RZ, function () { var x = rnd(0, PLAT), z = rnd(0, RZ); if (!(x > 7.15 && ((z > 2.2 && z < 2.55) || (z > 4.6 && z < 4.95)))) add(x, 0, z); });
-    rect((RX - PLAT) * RZ, function () { add(rnd(PLAT, RX), PH, rnd(0, RZ)); });
-    rect(PH * RZ * 2, function () { add(PLAT, rnd(0, PH), rnd(0, RZ)); });
-    rect(RX * RH, function () { var x = rnd(0, RX); add(x, rnd(x > PLAT ? PH : 0, RH), 0); });
-    rect(RZ * RH, function () { add(0, rnd(0, RH), rnd(0, RZ)); });
-    rect(RZ * RH, function () { add(RX, rnd(PH, RH), rnd(0, RZ)); });
-    cols.forEach(function (c) {
-      rect(0.35 * RH * 2, function () { add(rnd(c.x0, c.x1), rnd(0, RH), Math.random() < 0.5 ? c.z0 : c.z1); });
-      rect(0.35 * RH * 2, function () { add(Math.random() < 0.5 ? c.x0 : c.x1, rnd(0, RH), rnd(c.z0, c.z1)); });
-    });
+    function area(n, f) { for (var i = 0; i < n * dens; i++) f(); }
+    area(6.5 * 5.5, function () { add(rnd(0, 6.5), 0, rnd(2.5, 8), 0); });
+    area(5.5 * 6.5, function () { add(rnd(VX0, VX1), 0, rnd(0, 6.5), 0); });
+    area(5.5 * 1.1, function () { add(0, rnd(0, 1.1), rnd(2.5, 8), 1); });
+    area(5.4 * 1.1, function () { add(rnd(0, 5.4), rnd(0, 1.1), 2.5, 1); });
+    area(VZ * SPR, function () { add(VX1, rnd(0, SPR), rnd(0, VZ), 1); });
+    area(1.3 * SPR, function () { add(VX0, rnd(0, SPR), rnd(0, 1.3), 1); });
+    area(5.5 * 3.6, function () { var x = rnd(VX0, VX1), y = rnd(0, SPR + RISE); if (y < archY(x)) add(x, y, 0, 1); });
+    area(8.6 * VZ * 1.25, function () { var th = rnd(0, Math.PI); add(VC - VA * Math.cos(th), SPR + RISE * Math.sin(th), rnd(0, VZ), 2); });
+    pts.sort(function (a, b) { return a.c - b.c; });
   }
 
-  // What we design into the scan: bar, back bar, stools, tables, banquette
+  // The design drawn into the scan, after the real model: banquettes, bar and gantry, island, arched shelving
+  var ORANGE = 'rgba(222,140,84,0.6)', WHITE = 'rgba(255,255,255,0.13)';
   var boxes = [
-    [1.2, 6.0, 0, 2.6, 0.02, 0.4], [1.2, 6.0, 0, 1.1, 1.5, 2.2],
-    [9.35, 9.98, PH, 1.15, 0.8, 6.2],
-    [8.3, 8.95, PH, 1.0, 1.2, 1.9], [8.3, 8.95, PH, 1.0, 3.15, 3.85], [8.3, 8.95, PH, 1.0, 5.1, 5.8],
-    [1.7, 2.6, 0, 0.75, 4.9, 5.8], [4.6, 5.5, 0, 0.75, 5.2, 6.1]
+    [0.05, 0.65, 0, 0.95, 2.6, 8, ORANGE], [0.65, 5.3, 0, 0.95, 2.55, 3.15, ORANGE], [3.9, 6.4, 0, 0.95, 7.4, 8, ORANGE],
+    [6.55, 6.7, 0, 2.25, 1.3, 2.3, WHITE],
+    [7.0, 9.9, 0, 1.1, 1.45, 2.15, WHITE, 1], [7.0, 9.9, 2.15, 2.6, 1.3, 2.3, WHITE, 1],
+    [8.7, 10.5, 0, 0.95, 3.1, 3.95, WHITE],
+    [10.2, 11.4, 0, 2.75, 0.08, 0.55, WHITE, 2],
+    [11.3, 11.95, 0, 0.95, 0.6, 3.0, WHITE]
   ];
-  [1.7, 2.7, 3.7, 4.7, 5.6].forEach(function (x) { boxes.push([x - 0.16, x + 0.16, 0, 0.75, 2.5, 2.82]); });
+  var rounds = [[1.9, 4.3, 0.42], [3.7, 4.5, 0.42], [1.8, 6.3, 0.42], [3.6, 6.5, 0.42], [5.3, 5.5, 0.42],
+    [7.4, 2.5, 0.17], [8.1, 2.5, 0.17], [8.8, 4.3, 0.17], [9.6, 4.3, 0.17], [10.4, 4.3, 0.17], [8.4, 3.5, 0.17]];
 
-  var cph = 1, sph = 0, el = 0.56, ce = Math.cos(el), se = Math.sin(el);
+  var OX = 0, OY = 0, cph = 1, sph = 0, el = 0.58, ce = Math.cos(el), se = Math.sin(el);
   function P(x, y, z) {
-    var dx = x - RX / 2, dz = z - RZ / 2;
+    var dx = x - 6.2, dz = z - 4.0;
     var xr = dx * cph - dz * sph, zr = dx * sph + dz * cph;
-    return [W / 2 + xr * S, H * 0.68 + (zr * se - y * ce) * S];
+    return [OX + xr * S, OY + (zr * se - y * ce) * S];
   }
   function line(a, b) { var A = P(a[0], a[1], a[2]), B = P(b[0], b[1], b[2]); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); }
-  function boxPath(b, top) {
-    var y1 = b[2] + (b[3] - b[2]) * top;
-    var c = [[b[0], b[4]], [b[1], b[4]], [b[1], b[5]], [b[0], b[5]]];
-    var lo = c.map(function (q) { return P(q[0], b[2], q[1]); }), hi = c.map(function (q) { return P(q[0], y1, q[1]); });
-    return { lo: lo, hi: hi };
-  }
   function poly(a) { ctx.beginPath(); ctx.moveTo(a[0][0], a[0][1]); for (var i = 1; i < a.length; i++) ctx.lineTo(a[i][0], a[i][1]); ctx.closePath(); }
+  function arc(z, x0, x1, y0, rise, k) {
+    var c = (x0 + x1) / 2, a = (x1 - x0) / 2;
+    for (var i = 0; i <= 20; i++) { var th = Math.PI * i / 20, q = P(c - a * Math.cos(th), y0 + rise * Math.sin(th) * k, z); if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }
+  }
+  function ring(x, y, z, r) { for (var i = 0; i <= 18; i++) { var th = 2 * Math.PI * i / 18, q = P(x + r * Math.cos(th), y, z + r * Math.sin(th)); if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); } }
 
   function size() {
     var r = cv.getBoundingClientRect();
@@ -68,127 +75,175 @@
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = r.width; H = r.height;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    S = Math.min(W / 12.6, H / 7.0);
+    // Fit the whole site into the stage at the middle camera angle
+    S = 1; OX = 0; OY = 0; cph = Math.cos(-0.42); sph = Math.sin(-0.42);
+    var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    [[0, 0, 2.5], [0, 0, 8], [VX0, 0, 8], [VX1, 0, 6.5], [VX1, 0, 0], [VX0, 0, 0], [0, 1.1, 2.5], [VX0, SPR, 0], [VX1, SPR, 0], [VC, SPR + RISE, 0], [VC + 1.5, SPR + RISE * 0.85, 0], [VC, SPR + RISE, VZ]].forEach(function (k) {
+      var q = P(k[0], k[1], k[2]); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]);
+    });
+    var top = W < 500 ? 40 : 24;
+    S = Math.min((W - 28) / (x1 - x0), (H - top - 16) / (y1 - y0));
+    OX = W / 2 - (x0 + x1) / 2 * S; OY = top + (H - top - 16) / 2 - (y0 + y1) / 2 * S;
   }
-
   function setHud(t) { if (hud && t !== lastHud) { lastHud = t; hud.textContent = t; } }
 
   function draw(now) {
     var t = now / 1000;
-    var scan = clamp((p - 0.1) / 0.36), model = clamp((p - 0.5) / 0.17);
-    var ph = -0.62 + p * 0.5 + Math.sin(t * 0.25) * 0.05;
+    var scan = clamp((T - 2.5) / 8), model = clamp((T - 12) / 4.6);
+    var ph = -0.5 + T / END * 0.16;
     cph = Math.cos(ph); sph = Math.sin(ph);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     var g = ctx.createRadialGradient(W / 2, H * 0.55, 0, W / 2, H * 0.55, Math.max(W, H) * 0.75);
-    g.addColorStop(0, '#141a24'); g.addColorStop(1, '#07080b');
+    g.addColorStop(0, '#151b25'); g.addColorStop(1, '#07080b');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
-    // Shell outline: bright for "site", faint once the scan takes over
-    var shell = 0.6 - 0.42 * ease(clamp(scan * 3));
-    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(210,225,245,' + shell + ')';
+    // Site outline: clear for "site", faint once the scan takes over
+    var shell = 0.62 - 0.44 * ease(clamp(scan * 3));
+    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(214,226,244,' + shell + ')';
     ctx.beginPath();
-    line([0, 0, 0], [PLAT, 0, 0]); line([0, 0, 0], [0, 0, RZ]); line([0, 0, RZ], [PLAT, 0, RZ]);
-    line([PLAT, 0, 0], [PLAT, 0, RZ]); line([PLAT, PH, 0], [PLAT, PH, RZ]); line([PLAT, PH, 0], [RX, PH, 0]); line([RX, PH, 0], [RX, PH, RZ]); line([PLAT, PH, RZ], [RX, PH, RZ]);
-    line([PLAT, 0, 0], [PLAT, PH, 0]); line([PLAT, 0, RZ], [PLAT, PH, RZ]);
-    line([0, 0, 0], [0, RH, 0]); line([RX, PH, 0], [RX, RH, 0]); line([0, 0, RZ], [0, RH, RZ]); line([RX, PH, RZ], [RX, RH, RZ]);
-    line([0, RH, 0], [RX, RH, 0]); line([0, RH, 0], [0, RH, RZ]); line([RX, RH, 0], [RX, RH, RZ]);
-    cols.forEach(function (c) {
-      [[c.x0, c.z0], [c.x1, c.z0], [c.x1, c.z1], [c.x0, c.z1]].forEach(function (q) { line([q[0], 0, q[1]], [q[0], RH, q[1]]); });
-    });
+    line([0, 0, 2.5], [0, 0, 8]); line([0, 0, 8], [VX0, 0, 8]); line([VX0, 0, 8], [VX0, 0, 6.5]); line([VX0, 0, 6.5], [VX1, 0, 6.5]); line([VX1, 0, 6.5], [VX1, 0, 0]);
+    line([VX1, 0, 0], [VX0, 0, 0]); line([VX0, 0, 0], [VX0, 0, 2.5]); line([VX0, 0, 2.5], [0, 0, 2.5]);
+    line([0, 1.1, 2.5], [0, 1.1, 8]); line([0, 1.1, 2.5], [5.4, 1.1, 2.5]); line([0, 0, 2.5], [0, 1.1, 2.5]); line([0, 0, 8], [0, 1.1, 8]); line([5.4, 0, 2.5], [5.4, 1.1, 2.5]);
+    line([VX0, 0, 0], [VX0, SPR, 0]); line([VX1, 0, 0], [VX1, SPR, 0]); line([VX1, 0, VZ], [VX1, SPR, VZ]); line([VX0, 0, 1.3], [VX0, SPR, 1.3]);
+    line([VX0, SPR, 0], [VX0, SPR, VZ]); line([VX1, SPR, 0], [VX1, SPR, VZ]); line([VC, SPR + RISE, 0], [VC, SPR + RISE, VZ]);
+    arc(0, VX0, VX1, SPR, RISE, 1); arc(VZ, VX0, VX1, SPR, RISE, 1); arc(VZ / 2, VX0, VX1, SPR, RISE, 1);
     ctx.stroke();
 
-    // Point cloud, coloured by height like a real scan
-    var win = [], cloudA = 1 - 0.45 * ease(model), ps = Math.max(1.2, S / 30);
-    var bands = ['rgba(59,130,255,', 'rgba(64,190,255,', 'rgba(120,230,235,', 'rgba(215,240,255,'];
+    // Point cloud in the colours the scanner sees: floor, walls, brick arch
+    var win = [], cloudA = 1 - 0.5 * ease(model), ps = Math.max(1.2, S / 26);
+    var cols = ['rgba(104,160,236,', 'rgba(203,196,188,', 'rgba(224,128,78,'];
     if (scan > 0) {
-      for (var b = 0; b < 4; b++) {
-        ctx.fillStyle = bands[b] + (0.85 * cloudA) + ')';
-        for (var i = 0; i < pts.length; i++) {
-          var q = pts[i];
-          if (q.az > scan || Math.min(3, (q.y / RH * 4) | 0) !== b) continue;
-          var s = P(q.x, q.y, q.z);
-          ctx.fillRect(s[0], s[1], ps, ps);
-          if (b === 0 && scan < 1 && scan - q.az < 0.035) win.push(q);
-        }
+      var cur = -1;
+      for (var i = 0; i < pts.length; i++) {
+        var q = pts[i];
+        if (q.az > scan) continue;
+        if (q.c !== cur) { cur = q.c; ctx.fillStyle = cols[cur] + (0.9 * cloudA) + ')'; }
+        var s = P(q.x, q.y, q.z);
+        ctx.fillRect(s[0], s[1], ps, ps);
+        if (scan < 1 && scan - q.az < 0.035) win.push(q);
       }
-      if (scan < 1) for (var k = 0; k < pts.length; k++) { var w = pts[k]; if (w.y > RH / 4 && w.az <= scan && scan - w.az < 0.035) win.push(w); }
     }
 
-    // New design modelled inside the scan
+    // The new design drawn inside the scan
     if (model > 0) {
+      ctx.lineWidth = 1.2;
       boxes.forEach(function (b, i) {
-        var gk = ease(clamp((model - i / boxes.length * 0.6) / 0.4));
+        var gk = ease(clamp((model - i / boxes.length * 0.55) / 0.35));
         if (gk <= 0) return;
-        var f = boxPath(b, gk);
-        ctx.fillStyle = 'rgba(59,158,255,0.10)'; ctx.strokeStyle = 'rgba(255,255,255,' + (0.9 * gk) + ')'; ctx.lineWidth = 1.2;
-        for (var e = 0; e < 4; e++) { var n = (e + 1) % 4; poly([f.lo[e], f.lo[n], f.hi[n], f.hi[e]]); ctx.fill(); ctx.stroke(); }
-        ctx.fillStyle = 'rgba(255,255,255,0.14)'; poly(f.hi); ctx.fill(); ctx.stroke();
+        var y1 = b[2] + (b[3] - b[2]) * gk;
+        var c = [[b[0], b[4]], [b[1], b[4]], [b[1], b[5]], [b[0], b[5]]];
+        var lo = c.map(function (k) { return P(k[0], b[2], k[1]); }), hi = c.map(function (k) { return P(k[0], y1, k[1]); });
+        ctx.fillStyle = b[6]; ctx.strokeStyle = 'rgba(255,255,255,' + (0.92 * gk) + ')';
+        for (var e = 0; e < 4; e++) { var n = (e + 1) % 4; poly([lo[e], lo[n], hi[n], hi[e]]); ctx.fill(); ctx.stroke(); }
+        poly(hi); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.strokeStyle = 'rgba(255,255,255,' + (0.4 * gk) + ')';
+        if (b[7] === 1) for (var x = b[0] + 0.2; x < b[1]; x += 0.2) line([x, b[2], b[5]], [x, y1, b[5]]);
+        if (b[7] === 2) {
+          for (var sy = 0.5; sy < y1; sy += 0.45) line([b[0], sy, b[5]], [b[1], sy, b[5]]);
+          ctx.stroke(); ctx.beginPath(); ctx.strokeStyle = 'rgba(255,255,255,' + (0.92 * gk) + ')';
+          arc(b[5], b[0], b[1], y1, 0.6, gk); arc(b[4], b[0], b[1], y1, 0.6, gk);
+        }
+        ctx.stroke();
       });
+      var rk = ease(clamp((model - 0.6) / 0.4));
+      if (rk > 0) {
+        ctx.strokeStyle = 'rgba(255,255,255,' + (0.85 * rk) + ')'; ctx.fillStyle = 'rgba(255,255,255,0.12)';
+        rounds.forEach(function (r) { ctx.beginPath(); ring(r[0], 0.75 * rk, r[1], r[2]); ctx.fill(); ctx.stroke(); ctx.beginPath(); line([r[0], 0, r[1]], [r[0], 0.75 * rk, r[1]]); ctx.stroke(); });
+        ctx.beginPath(); [7.3, 8.2, 9.1, 9.8].forEach(function (x) { line([x, 1.1, 1.5], [x, 1.1 + 1.05 * rk, 1.5]); }); ctx.stroke();
+      }
     }
 
     // Scanner on its tripod, the laser fan and one timed pulse
-    var scA = 1 - ease(clamp((p - 0.46) / 0.05));
+    var scA = 1 - ease(clamp((T - 10.8) / 1));
     if (scA > 0) {
-      var head = P(SC.x, SC.y, SC.z), ang = A0 + scan * 2 * Math.PI;
+      var head = P(SC.x, SC.y, SC.z), ang = A0 + scan * 2 * Math.PI, on = scan > 0 && scan < 1;
       ctx.globalAlpha = scA;
-      if (scan > 0 && scan < 1) {
-        ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(108,180,255,0.28)'; ctx.beginPath();
-        for (var m = 0; m < 16 && win.length; m++) { var wp = win[(Math.random() * win.length) | 0], e2 = P(wp.x, wp.y, wp.z); ctx.moveTo(head[0], head[1]); ctx.lineTo(e2[0], e2[1]); }
+      if (on && win.length) {
+        ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(108,180,255,0.3)'; ctx.beginPath();
+        for (var m = 0; m < 16; m++) { var wp = win[(Math.random() * win.length) | 0], e2 = P(wp.x, wp.y, wp.z); ctx.moveTo(head[0], head[1]); ctx.lineTo(e2[0], e2[1]); }
         ctx.stroke();
         ctx.fillStyle = '#fff';
         for (var z = 0; z < win.length; z += 3) { var sp = P(win[z].x, win[z].y, win[z].z); ctx.fillRect(sp[0] - 0.5, sp[1] - 0.5, ps + 1, ps + 1); }
-        if ((!pulse.pt || t - pulse.t0 > 1.7) && win.length) {
+        if (!pulse.pt || t - pulse.t0 > 1.7 || t < pulse.t0) {
           var best = null;
           for (var c2 = 0; c2 < 12; c2++) { var cand = win[(Math.random() * win.length) | 0]; if (!best || cand.d > best.d) best = cand; }
           pulse = { t0: t, pt: best };
         }
-        if (pulse.pt) {
-          var u = (t - pulse.t0) / 1.7, hit = P(pulse.pt.x, pulse.pt.y, pulse.pt.z);
-          var f2 = u < 0.4 ? u / 0.4 : u < 0.8 ? 1 - (u - 0.4) / 0.4 : 0;
-          ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(head[0], head[1]); ctx.lineTo(hit[0], hit[1]); ctx.stroke();
-          if (u < 0.8) {
-            var px = head[0] + (hit[0] - head[0]) * f2, py = head[1] + (hit[1] - head[1]) * f2;
-            ctx.shadowColor = '#6cb4ff'; ctx.shadowBlur = 16; ctx.fillStyle = '#fff';
-            ctx.beginPath(); ctx.arc(px, py, 3.4, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
-          }
-          if (u > 0.36) { ctx.strokeStyle = 'rgba(255,255,255,' + Math.max(0, 1 - (u - 0.36) * 2.2) + ')'; ctx.beginPath(); ctx.arc(hit[0], hit[1], 4 + (u - 0.36) * 26, 0, 7); ctx.stroke(); }
-          setHud('Pulse out and back in ' + (pulse.pt.d * 2 / 0.2998).toFixed(1) + ' ns = ' + pulse.pt.d.toFixed(3) + ' m');
+        var u = (t - pulse.t0) / 1.7, hit = P(pulse.pt.x, pulse.pt.y, pulse.pt.z);
+        var f2 = u < 0.4 ? u / 0.4 : u < 0.8 ? 1 - (u - 0.4) / 0.4 : 0;
+        ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(head[0], head[1]); ctx.lineTo(hit[0], hit[1]); ctx.stroke();
+        if (u < 0.8) {
+          ctx.shadowColor = '#6cb4ff'; ctx.shadowBlur = 16; ctx.fillStyle = '#fff';
+          ctx.beginPath(); ctx.arc(head[0] + (hit[0] - head[0]) * f2, head[1] + (hit[1] - head[1]) * f2, 3.4, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
         }
+        if (u > 0.36) { ctx.strokeStyle = 'rgba(255,255,255,' + Math.max(0, 1 - (u - 0.36) * 2.2) + ')'; ctx.beginPath(); ctx.arc(hit[0], hit[1], 4 + (u - 0.36) * 26, 0, 7); ctx.stroke(); }
+        setHud('Pulse out and back in ' + (pulse.pt.d * 2 / 0.2998).toFixed(1) + ' ns = ' + pulse.pt.d.toFixed(3) + ' m');
       }
-      ctx.strokeStyle = 'rgba(235,240,248,0.9)'; ctx.lineWidth = 1.6; ctx.beginPath();
+      ctx.strokeStyle = 'rgba(235,240,248,0.92)'; ctx.lineWidth = 1.6; ctx.beginPath();
       for (var l = 0; l < 3; l++) { var la = l * 2.094 + 0.5; line([SC.x, SC.y - 0.12, SC.z], [SC.x + Math.cos(la) * 0.5, 0, SC.z + Math.sin(la) * 0.5]); }
       ctx.stroke();
-      var hw = Math.max(7, S * 0.2), hh = hw * 1.25;
+      var hw = Math.max(7, S * 0.26), hh = hw * 1.25;
       ctx.fillStyle = '#e9edf3'; ctx.beginPath();
       if (ctx.roundRect) ctx.roundRect(head[0] - hw / 2, head[1] - hh * 0.75, hw, hh, hw * 0.25); else ctx.rect(head[0] - hw / 2, head[1] - hh * 0.75, hw, hh);
       ctx.fill();
       var lx = Math.cos(ang) * cph - Math.sin(ang) * sph;
-      ctx.fillStyle = scan > 0 && scan < 1 ? '#3b9eff' : '#5c6675'; ctx.shadowColor = '#3b9eff'; ctx.shadowBlur = scan > 0 && scan < 1 ? 14 : 0;
+      ctx.fillStyle = on ? '#3b9eff' : '#5c6675'; ctx.shadowColor = '#3b9eff'; ctx.shadowBlur = on ? 14 : 0;
       ctx.beginPath(); ctx.arc(head[0] + lx * hw * 0.28, head[1] - hh * 0.3, hw * 0.2, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
       ctx.globalAlpha = 1;
     }
 
-    if (label) setHud(label);
-    else if (scan <= 0) setHud('Existing site, scanner set up');
+    if (scan <= 0) setHud('Existing site, scanner set up');
     else if (model > 0) setHud('3D model drawn inside the scan');
-    else if (scan >= 1) setHud('Point cloud: a millimetre-accurate 3D copy of the site');
+    else if (scan >= 1) setHud('Point cloud: a 3D copy of the site');
+  }
+
+  // One frame of the whole sequence at time T: canvas, photo wipes, buttons, caption
+  function render(now) {
+    var p2 = ease(clamp((T - 17.5) / 1.4)), p3 = ease(clamp((T - 21.5) / 1.4));
+    seq.style.setProperty('--p2', p2);
+    seq.style.setProperty('--p3', p3);
+    var moving = (p2 > 0 && p2 < 1) ? p2 : (p3 > 0 && p3 < 1) ? p3 : -1;
+    seq.style.setProperty('--line', moving < 0 ? 0 : moving);
+    seq.style.setProperty('--line-o', moving < 0 ? 0 : 1);
+    seq.style.setProperty('--io', reduce ? 1 : 1 - clamp((T - (END - 0.6)) / 0.6));
+    var a = T >= START[3] ? 3 : T >= START[2] ? 2 : T >= START[1] ? 1 : 0;
+    var end = a < 3 ? START[a + 1] : END;
+    btns.forEach(function (b, i) {
+      b.classList.toggle('on', i === a);
+      b.setAttribute('aria-pressed', i === a ? 'true' : 'false');
+      b.style.setProperty('--f', i === a && !reduce ? clamp((T - START[a]) / (end - START[a])) : 0);
+    });
+    if (a !== active) { active = a; if (cap) cap.textContent = btns[a].parentNode.querySelector('span').textContent; }
+    if (p3 < 1) draw(now);
+    if (p3 > 0.5) setHud('Final build'); else if (p2 > 0.5) setHud('Real project: 3D model over the LiDAR scan');
   }
 
   function loop(now) {
-    if (!visible || p > 0.83) { running = false; return; }
-    draw(now);
+    if (!visible) { running = false; return; }
+    T += Math.min(0.1, (now - last) / 1000); last = now;
+    if (T >= END) T = 0;
+    render(now);
     requestAnimationFrame(loop);
   }
-  function start() { if (!running && visible && p <= 0.83) { running = true; requestAnimationFrame(loop); } }
+  function play() { if (!running && visible && !reduce) { running = true; last = performance.now(); requestAnimationFrame(loop); } }
 
   build(); size();
-  window.addEventListener('resize', function () { size(); if (!running) draw(performance.now()); });
-  window.SKHBScan = {
-    set: function (np, vis, lab) {
-      p = np; visible = vis; label = lab;
+  T = reduce ? STILL[3] : 0;
+  render(0);
+  btns.forEach(function (b, i) {
+    b.addEventListener('click', function () {
+      T = reduce ? STILL[i] : START[i];
+      pulse.pt = null;
       if (!W) size();
-      if (lab) setHud(lab);
-      start();
-    }
-  };
+      render(performance.now());
+      play();
+    });
+  });
+  window.addEventListener('resize', function () { size(); if (!running) render(performance.now()); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) {
+      visible = en[0].isIntersecting;
+      if (visible) { if (!W) { size(); render(performance.now()); } play(); }
+    }, { threshold: 0.35 }).observe(seq.querySelector('.seq-stage'));
+  } else { visible = true; play(); }
 })();

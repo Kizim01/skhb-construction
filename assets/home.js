@@ -77,11 +77,8 @@
     });
   });
 
-  // Scroll-driven pieces: hero parallax and the model > scan > built sequence
+  // Scroll-driven pieces: hero parallax
   var hero = document.querySelector('.home-hero-img');
-  var seq = document.querySelector('.seq');
-  var steps = seq ? seq.querySelectorAll('.seq-steps li') : [];
-  var cap = seq ? seq.querySelector('.seq-cap') : null;
   var ticking = false;
   function clamp(v) { return Math.max(0, Math.min(1, v)); }
   function update() {
@@ -90,23 +87,6 @@
     if (hero && y > 0 && y < vh * 1.2) {
       hero.style.transform = 'translate3d(0,' + (y * 0.22) + 'px,0) scale(' + (1 + y / vh * 0.08) + ')';
       hero.style.animation = 'none';
-    }
-    if (seq) {
-      var r = seq.getBoundingClientRect();
-      var p = clamp(-r.top / (r.height - vh));
-      var p2 = clamp((p - 0.70) / 0.11), p3 = clamp((p - 0.85) / 0.11);
-      seq.style.setProperty('--p2', p2);
-      seq.style.setProperty('--p3', p3);
-      var moving = (p2 > 0 && p2 < 1) ? p2 : (p3 > 0 && p3 < 1) ? p3 : -1;
-      seq.style.setProperty('--line', moving < 0 ? 0 : moving);
-      seq.style.setProperty('--line-o', moving < 0 ? 0 : 1);
-      var active = p3 > 0.5 ? 3 : p >= 0.5 ? 2 : p >= 0.1 ? 1 : 0;
-      steps.forEach(function (s, i) { s.classList.toggle('on', i === active); });
-      if (cap && cap.getAttribute('data-i') !== String(active)) {
-        cap.setAttribute('data-i', active);
-        cap.textContent = steps[active].querySelector('span').textContent;
-      }
-      if (window.SKHBScan) window.SKHBScan.set(p, r.top < vh && r.bottom > 0, p3 > 0.5 ? 'Final build' : p2 > 0.5 ? 'Real project: 3D model over the LiDAR scan' : null);
     }
   }
   if (!reduce) {
