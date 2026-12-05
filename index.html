@@ -7,13 +7,13 @@
 <meta name="description" content="SKHB Construction Ltd — London restaurant builders specialising in full builds, kitchen fit-outs, renovations and maintenance. Kudu Grill, Casa do Frango, Lisboeta and more. On time, on budget.">
 <meta name="keywords" content="restaurant construction London, restaurant fit-out, kitchen fit-out London, restaurant builder, hospitality construction, bar construction London, SKHB Construction">
 <meta property="og:title" content="SKHB Construction | London's Specialist Restaurant Builders">
-<meta property="og:description" content="100+ projects. 20+ years. 14 specialist trades, all in-house. We build London's best restaurants, from shell to service. Kudu Grill, Lisboeta, Casa do Frango and more.">
+<meta property="og:description" content="20+ years. 14 specialist trades, all in-house. We build London's best restaurants, from shell to service. Kudu Grill, Lisboeta, Casa do Frango and more.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://skhb.co.uk/">
 <meta property="og:image" content="https://skhb.co.uk/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SKHB Construction | London's Specialist Restaurant Builders">
-<meta name="twitter:description" content="100+ projects. 20+ years. 14 specialist trades, all in-house. We build London's best restaurants, from shell to service.">
+<meta name="twitter:description" content="20+ years. 14 specialist trades, all in-house. We build London's best restaurants, from shell to service.">
 <meta name="twitter:image" content="https://skhb.co.uk/og-image.jpg">
 <link rel="canonical" href="https://skhb.co.uk/">
 <link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
@@ -830,7 +830,7 @@ footer {
   max-width: 1060px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 0;
   text-align: center;
 }
@@ -858,11 +858,9 @@ footer {
   .stats-bar .stat-item { padding: 24px 12px; }
   .stats-bar .stat-number { font-size: 34px; }
   .stats-bar .stat-item:nth-child(2) { border-right: none; }
-  .stats-bar .stat-item:nth-child(4) { border-right: none; }
+  .stats-bar .stat-item:last-child { grid-column: 1 / -1; border-top: 1px solid rgba(139,168,136,0.3); }
 }
-@media (max-width: 480px) {
-  .stats-bar { grid-template-columns: repeat(2, 1fr); }
-}
+
 
 /* BROCHURE BUTTON */
 .btn-secondary {
@@ -1186,10 +1184,6 @@ footer {
 <!-- STATS BAR -->
 <section class="bg-jungle" style="padding: 0 24px;">
   <div class="stats-bar">
-    <div class="stat-item">
-      <div class="stat-number" data-count="100" data-suffix="+">100+</div>
-      <div class="stat-desc">Projects Completed</div>
-    </div>
     <div class="stat-item">
       <div class="stat-number" data-count="20" data-suffix="+">20+</div>
       <div class="stat-desc">Years Experience</div>
