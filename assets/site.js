@@ -49,6 +49,56 @@
     });
   }
 
+
+  // Before/after sliders: <figure class="ba"> with a range input over two stacked photos
+  document.querySelectorAll('.ba-frame').forEach(function (frame) {
+    var range = frame.querySelector('.ba-range');
+    var tagB = frame.querySelector('.ba-tag.before');
+    var tagA = frame.querySelector('.ba-tag.after');
+    var set = function (v) {
+      frame.style.setProperty('--pos', v + '%');
+      if (tagB) tagB.style.opacity = v < 18 ? 0 : 1;
+      if (tagA) tagA.style.opacity = v > 82 ? 0 : 1;
+    };
+    range.addEventListener('input', function () { set(range.value); });
+    set(range.value);
+    // Drag anywhere on the photo (mouse, pen or finger); the range input keeps keyboard control
+    var dragging = false;
+    var fromX = function (e) {
+      var r = frame.getBoundingClientRect();
+      var v = Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100));
+      range.value = v; set(v);
+    };
+    frame.addEventListener('pointerdown', function (e) {
+      dragging = true; frame.setPointerCapture(e.pointerId); fromX(e);
+    });
+    frame.addEventListener('pointermove', function (e) { if (dragging) fromX(e); });
+    ['pointerup', 'pointercancel'].forEach(function (t) { frame.addEventListener(t, function () { dragging = false; }); });
+    // A gentle nudge the first time it scrolls into view, so people know it moves
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var touched = false;
+      frame.addEventListener('pointerdown', function () { touched = true; });
+      range.addEventListener('keydown', function () { touched = true; });
+      var seen = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          seen.disconnect();
+          var start = null, dur = 1600;
+          var step = function (t) {
+            if (touched) return;
+            if (start === null) start = t;
+            var k = Math.min(1, (t - start) / dur);
+            var v = 50 + Math.sin(k * Math.PI * 2) * 18 * (1 - k);
+            range.value = v; set(v);
+            if (k < 1) requestAnimationFrame(step);
+          };
+          setTimeout(function () { requestAnimationFrame(step); }, 300);
+        });
+      }, { threshold: 0.6 });
+      seen.observe(frame);
+    }
+  });
+
   // Lightbox (used by galleries via onclick="openLightbox(this.src)")
   if (!window.openLightbox) {
     window.openLightbox = function (src) {
