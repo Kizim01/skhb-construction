@@ -16,7 +16,7 @@
   var T = 0, last = 0, visible = false, running = false, lastHud = '', active = -1;
   var FOOT = [575, 505], HEAD = [575, 392];
   var pts = [], drawn = 0, layer = document.createElement('canvas'), lctx = layer.getContext('2d');
-  var pulse = { t0: 0, pt: null }, ready = false;
+  var pulse = { t0: 0, pt: null }, ready = false, whole = false;
   var imgs = {};
   seq.classList.add('seq-live');
 
@@ -36,7 +36,7 @@
     var c = document.createElement('canvas'); c.width = IW; c.height = IH;
     var x = c.getContext('2d'); x.drawImage(imgs.scan, 0, 0, IW, IH);
     var d;
-    try { d = x.getImageData(0, 0, IW, IH).data; } catch (e) { return; }
+    try { d = x.getImageData(0, 0, IW, IH).data; } catch (e) { whole = true; return; }
     var total = window.innerWidth < 700 ? 13000 : 30000, tries = 0;
     var want = [total * 0.78, total * 0.22], got = [0, 0];
     pts = [];
@@ -97,6 +97,12 @@
     if (drawn > pts.length || (drawn && pts[drawn - 1].az > scan)) { lctx.setTransform(1, 0, 0, 1, 0, 0); lctx.clearRect(0, 0, layer.width, layer.height); drawn = 0; }
     addDots(scan);
     ctx.globalAlpha = 1 - 0.45 * model;
+    if (whole && scan > 0) {
+      // Pixels can't be read here, so sweep the real scan image in instead of dots
+      ctx.save(); ctx.beginPath(); ctx.moveTo(sx(HEAD[0]), sy(HEAD[1]));
+      ctx.arc(sx(HEAD[0]), sy(HEAD[1]), (W + H) * 2, Math.PI, Math.PI + scan * 2 * Math.PI); ctx.closePath(); ctx.clip();
+      ctx.drawImage(imgs.scan, ox, oy, IW * k, IH * k); ctx.restore();
+    }
     ctx.drawImage(layer, 0, 0, W, H);
     ctx.globalAlpha = 1;
 
