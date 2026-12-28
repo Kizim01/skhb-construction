@@ -23,9 +23,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/seq.css">
+<link rel="stylesheet" href="assets/walk.css">
 
 </head>
-<body>
+<body class="has-walk">
+
+<!-- BACKGROUND: walk through a real LiDAR point cloud (assets/walk.js) -->
+<div class="walk-bg" aria-hidden="true"><video muted loop playsinline preload="none" tabindex="-1"></video></div>
+<button class="walk-toggle glass" type="button" aria-label="Pause background video" hidden><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg></button>
 
 <!-- NAV -->
 <header class="site-nav"><div class="bar glass"><a class="logo" href="index.html" aria-label="SKHB Construction home">SKHB</a><ul class="links" id="navLinks"><li><a href="projects/">Work</a></li><li><a href="services/">Services</a></li><li><a href="design-technology.html" class="active" aria-current="page">3D scanning</a></li><li><a href="blog/">Blog</a></li><li><a href="index.html#contact">Contact</a></li></ul><a class="btn-primary nav-cta" href="index.html#contact">Start a project</a><button class="menu-btn" type="button" aria-label="Menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span></button></div></header>
@@ -371,5 +376,6 @@ document.querySelectorAll('.nav-links a').forEach(a => {
 
 <script src="assets/site.js" defer></script>
 <script src="assets/scan.js" defer></script>
+<script src="assets/walk.js" defer></script>
 </body>
 </html>
