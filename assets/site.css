@@ -519,6 +519,10 @@ section h3[style] { font-family: var(--font) !important; color: var(--text) !imp
 .project-link:has(img) { justify-content: flex-start; flex-wrap: nowrap; padding: 14px 20px 14px 14px; }
 .project-link .t { font-size: 20px; font-weight: 600; color: var(--text); }
 .project-link .t span { display: block; margin-top: 2px; }
+.client-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.client-list li { padding: 18px 20px; border-radius: 20px; background: rgba(255,255,255,0.04); border: 1px solid var(--line); }
+.client-list b { display: block; font-size: 18px; font-weight: 600; color: var(--text); }
+.client-list span { display: block; margin-top: 2px; font-size: 14px; line-height: 1.4; color: var(--text-2); }
 .ba-list.two { grid-template-columns: 1fr 1fr; gap: 20px; }
 .seq-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .cs-action { margin-top: 32px; text-align: center; }
