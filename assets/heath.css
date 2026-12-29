@@ -1,0 +1,37 @@
+/* Hampstead Heath over time (heath-ponds.html). Page layout comes from bletchley.css */
+.story h1.wide { max-width: 20ch; }
+.years { margin-top: 32px; }
+.yr-stage { position: relative; aspect-ratio: 4 / 3; max-height: calc(100svh - 230px); min-height: 280px; width: 100%; border-radius: 24px; overflow: hidden; background: #0d0f12; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.yr-pics { position: absolute; inset: 0; margin: auto; aspect-ratio: 4 / 3; height: 100%; max-width: 100%; transition: opacity .3s; }
+.yr-pics.swap { opacity: 0; }
+.yr-pics img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.yr-line { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
+.yr-tag { position: absolute; top: 14px; padding: 6px 14px; border-radius: 999px; background: rgba(10, 10, 11, .78); color: var(--text); font-size: 15px; font-weight: 600; line-height: 1.4; pointer-events: none; }
+.yr-a { left: 14px; } .yr-b { right: 14px; }
+.yr-stage [hidden] { display: none; }
+.yr-time { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 24px; align-items: center; margin-top: 14px; }
+.yr-marks { position: relative; height: 44px; margin: 0 14px -12px; }
+.yr-marks button { position: absolute; transform: translateX(-50%); min-width: 44px; min-height: 44px; padding: 0 4px; border: 0; background: none; color: #d0d0d5; font: 600 16px var(--font); cursor: pointer; }
+.yr-marks button[aria-pressed=true] { color: var(--text); }
+.yr-time input { display: block; width: 100%; height: 44px; margin: 0; appearance: none; -webkit-appearance: none; background: none; cursor: ew-resize; }
+.yr-time input::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: #48484d; }
+.yr-time input::-moz-range-track { height: 6px; border-radius: 6px; background: #48484d; }
+.yr-time input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -11px; border-radius: 50%; border: 0; background: #fff; }
+.yr-time input::-moz-range-thumb { width: 28px; height: 28px; border-radius: 50%; border: 0; background: #fff; }
+.yr-views { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.yr-views button { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .22); background: none; color: var(--text); font: 500 15px var(--font); cursor: pointer; }
+.yr-views button[aria-pressed=true] { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .5); }
+.story .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; margin-top: 28px; }
+.story .three h3 { font-size: 20px; margin: 0 0 8px; } .story .three p { margin: 0; }
+.model canvas { opacity: 0; transition: opacity .5s; } .model.on canvas { opacity: 1; }
+@media (max-width: 760px) {
+  .yr-stage { aspect-ratio: 1; margin: 0 -24px; width: calc(100% + 48px); border-radius: 0; }
+  .yr-pics { aspect-ratio: auto; width: 100%; }
+  .story .three { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .yr-time { gap: 0 16px; } .yr-time .btn-primary { padding: 0 18px; }
+  .yr-views button { padding: 0 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .yr-pics, .model canvas { transition: none; } }
+.story .yr-help { margin: 12px 0 0; font-size: 15px; color: #b4b4bb; }
+/* Whole model in view below the floating menu, so its Close button is never covered */
+.model { max-height: calc(100svh - 120px); min-height: 280px; width: 100%; scroll-margin-top: 90px; }
