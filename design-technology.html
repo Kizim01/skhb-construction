@@ -207,11 +207,39 @@
   </div>
 
   <div style="max-width:1100px;margin:0 auto;padding:0 30px;">
+    <h3 style="color:var(--rice);font-size:18px;margin-bottom:16px;">Scans to explore</h3>
+    <div class="scan-cards">
+      <figure class="scan-card">
+        <div class="scan-view" data-model="0657f9a8832d493f89472a5a9545d0a4" data-title="3D model of a car found in a Hampstead Heath pond">
+          <img src="images/scan-heath-car.webp" srcset="images/scan-heath-car-800.webp 800w, images/scan-heath-car.webp 1280w" sizes="(max-width: 860px) 100vw, 540px" alt="3D model of a rusted car on the bed of a drained pond on Hampstead Heath" loading="lazy">
+          <button type="button" class="btn-primary">Explore in 3D</button>
+        </div>
+        <figcaption><h4>Hampstead Heath, London</h4><p>A car found at the bottom of the model boating pond when it was drained, captured as a 3D model.</p></figcaption>
+      </figure>
+      <figure class="scan-card">
+        <div class="scan-view" data-model="7da9ae107a50491a81c5b919cf9d95b4" data-title="3D model of a quarry near Manchester">
+          <img src="images/scan-quarry.webp" srcset="images/scan-quarry-800.webp 800w, images/scan-quarry.webp 1280w" sizes="(max-width: 860px) 100vw, 540px" alt="3D terrain model of an old quarry in Manchester made from drone photos" loading="lazy">
+          <button type="button" class="btn-primary">Explore in 3D</button>
+        </div>
+        <figcaption><h4>Quarry survey, Manchester</h4><p>An old quarry mapped by drone in 2015, giving the architect a 3D model of the whole site to design from.</p></figcaption>
+      </figure>
+      <figure class="scan-card scan-card-wide">
+        <div class="scan-view">
+          <img src="images/drone-country-home-002.webp" srcset="images/drone-country-home-002-800.webp 800w, images/drone-country-home-002.webp 1600w" sizes="(max-width: 860px) 100vw, 1100px" alt="Detailed 3D model of a UK country home, barns and grounds" loading="lazy" onclick="openLightbox(this.src)">
+        </div>
+        <figcaption><h4>Country home, UK</h4><p>A highly detailed survey of a house, its barns and grounds. We also 3D printed the finished model in full colour.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div style="max-width:1100px;margin:40px auto 0;padding:0 30px;">
     <h3 style="color:var(--rice);font-size:18px;margin-bottom:16px;">Photogrammetry 3D Models</h3>
-    <p style="color:#aaa;margin-bottom:16px;">Hundreds of overlapping drone photographs processed into millimetre-accurate 3D models, used for site analysis, measurements, and construction planning.</p>
+    <p style="color:#aaa;margin-bottom:16px;">Hundreds, sometimes thousands, of overlapping photographs processed into detailed, measurable 3D models, used for site analysis and construction planning.</p>
     <div class="gallery-grid">
-      <img src="images/drone-survey-001.webp" srcset="images/drone-survey-001-800.webp 800w, images/drone-survey-001.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Drone photogrammetry 3D model — farmstead aerial survey" loading="lazy" onclick="openLightbox(this.src)">
-      <img src="images/drone-survey-002.webp" srcset="images/drone-survey-002-800.webp 800w, images/drone-survey-002.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Drone photogrammetry 3D model — rural site from alternate angle" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/drone-country-home-001.webp" srcset="images/drone-country-home-001-800.webp 800w, images/drone-country-home-001.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Drone photogrammetry 3D model of a UK country home and its barns" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/drone-quarry-002.webp" srcset="images/drone-quarry-002-800.webp 800w, images/drone-quarry-002.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Manchester quarry survey, showing the position of every drone photo above the site" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/drone-survey-001.webp" srcset="images/drone-survey-001-800.webp 800w, images/drone-survey-001.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Drone photogrammetry 3D model of a farm in Spain" loading="lazy" onclick="openLightbox(this.src)">
+      <img src="images/drone-survey-002.webp" srcset="images/drone-survey-002-800.webp 800w, images/drone-survey-002.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Drone photogrammetry 3D model of a farm in Spain, from another angle" loading="lazy" onclick="openLightbox(this.src)">
       <img src="images/drone-survey-003.webp" srcset="images/drone-survey-003-800.webp 800w, images/drone-survey-003.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Drone photogrammetry — London streetscape with camera positions" loading="lazy" onclick="openLightbox(this.src)">
       <img src="images/drone-survey-004.webp" srcset="images/drone-survey-004-800.webp 800w, images/drone-survey-004.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Drone photogrammetry — historic town centre aerial 3D model" loading="lazy" onclick="openLightbox(this.src)">
       <img src="images/drone-survey-005.webp" srcset="images/drone-survey-005-800.webp 800w, images/drone-survey-005.webp 1600w" sizes="(max-width: 860px) 100vw, 1200px" alt="Drone photogrammetry — cathedral and town square 3D model" loading="lazy" onclick="openLightbox(this.src)">
@@ -371,6 +399,22 @@ function closeLightbox() {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
 document.querySelectorAll('.nav-links a').forEach(a => {
   a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+});
+</script>
+
+<script>
+// 3D scans: nothing loads from Sketchfab until the visitor taps the button
+document.querySelectorAll('.scan-view[data-model] button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const view = btn.parentElement;
+    const frame = document.createElement('iframe');
+    frame.src = 'https://sketchfab.com/models/' + view.dataset.model + '/embed?autostart=1&ui_infos=0&dnt=1';
+    frame.title = view.dataset.title;
+    frame.allow = 'autoplay; fullscreen; xr-spatial-tracking';
+    frame.allowFullscreen = true;
+    view.replaceChildren(frame);
+    frame.focus();
+  });
 });
 </script>
 
