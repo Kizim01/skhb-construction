@@ -69,19 +69,29 @@
     }));
     open(false); show(i); go(i, 'instant');
   }
-  // The model opens inside this page. Nothing loads from Sketchfab until it is asked for, and the
-  // sandbox leaves out popups and navigation, so its logo and links cannot take the visitor away.
-  function openModel(a) {
-    var f = document.createElement('iframe');
-    f.src = 'https://sketchfab.com/models/' + a.dataset.model + '/embed?autostart=1&ui_infos=0&ui_watermark_link=0&ui_help=0&ui_settings=0&ui_vr=0&dnt=1';
-    f.setAttribute('sandbox', 'allow-scripts allow-same-origin');
-    f.title = a.dataset.title;
-    f.allow = 'autoplay; fullscreen';
-    f.allowFullscreen = true;
+  // 3D models open in our own viewer (assets/model-viewer.js), loaded only when asked for
+  var unmount = null, turnNo = 0;
+  function openModel(b) {
+    var box = document.createElement('div'), bar = document.createElement('div'), cap = $('.v-cap'), mine = ++turnNo;
+    box.className = 'v-model'; bar.className = 'v-load'; bar.setAttribute('role', 'progressbar'); bar.setAttribute('aria-label', 'Loading 3D model');
+    var small = $('img', b.parentNode);
+    box.style.backgroundImage = 'url("' + (small.currentSrc || small.src) + '")';
+    box.append(bar);
     from = null; caps = [];
-    vt.replaceChildren(f);
-    $('.v-count').textContent = ''; $('.v-cap').textContent = 'Large models take a few seconds to load. Drag to turn, pinch or scroll to zoom.';
+    vt.replaceChildren(box);
+    $('.v-count').textContent = ''; cap.textContent = 'Loading the 3D model';
+    function failed() { if (mine === turnNo) { bar.remove(); cap.textContent = 'This 3D model could not load. Please close it and try again.'; } }
     open(true);
+    import('./model-viewer.js').then(function (m) {
+      if (mine !== turnNo || !v.open) return;
+      unmount = m.mount(box, {
+        src: b.dataset.model,
+        view: b.dataset.view ? b.dataset.view.split(',').map(Number) : undefined,
+        onProgress: function (p) { if (p !== null) { bar.style.setProperty('--p', p); bar.setAttribute('aria-valuenow', Math.round(p * 100)); cap.textContent = 'Loading the 3D model, ' + Math.round(p * 100) + '%'; } },
+        onReady: function () { bar.remove(); box.classList.add('ready'); $('canvas', box).setAttribute('aria-label', b.dataset.title); cap.textContent = 'Drag to turn, pinch or scroll to zoom'; },
+        onError: failed
+      });
+    }).catch(failed);
   }
   vt.addEventListener('scroll', function () {
     var i = Math.round(vt.scrollLeft / vt.clientWidth);
@@ -117,7 +127,8 @@
   vt.addEventListener('touchcancel', function () { pull = 0; settle(); });
   v.addEventListener('close', function () {
     if (history.state && history.state.viewer) history.back(); // closed without the back button
-    settle();
+    settle(); turnNo++;
+    if (unmount) { unmount(); unmount = null; }
     document.documentElement.style.overflow = '';
     vt.replaceChildren();
     back = opener; refocus();
