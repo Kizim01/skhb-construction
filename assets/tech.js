@@ -65,12 +65,14 @@
     }));
     open(false); show(i); go(i, 'instant');
   }
-  // Nothing loads from Sketchfab until the visitor asks for a model
+  // The model opens inside this page. Nothing loads from Sketchfab until it is asked for, and the
+  // sandbox leaves out popups and navigation, so its logo and links cannot take the visitor away.
   function openModel(a) {
     var f = document.createElement('iframe');
-    f.src = 'https://sketchfab.com/models/' + a.dataset.model + '/embed?autostart=1&ui_infos=0&dnt=1';
+    f.src = 'https://sketchfab.com/models/' + a.dataset.model + '/embed?autostart=1&ui_infos=0&ui_watermark_link=0&ui_help=0&ui_settings=0&ui_vr=0&dnt=1';
+    f.setAttribute('sandbox', 'allow-scripts allow-same-origin');
     f.title = a.dataset.title;
-    f.allow = 'autoplay; fullscreen; xr-spatial-tracking';
+    f.allow = 'autoplay; fullscreen';
     f.allowFullscreen = true;
     from = null; caps = [];
     vt.replaceChildren(f);
@@ -114,10 +116,5 @@
     $('.all', rail).addEventListener('click', function () { openPictures(rail, 0); });
     $$('.shot', rail).forEach(function (s, i) { s.addEventListener('click', function () { openPictures(rail, i); }); });
   });
-  if (!document.documentElement.hasAttribute('data-preview')) $$('.go').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-      e.preventDefault(); openModel(a);
-    });
-  });
+  $$('.go').forEach(function (b) { b.addEventListener('click', function () { openModel(b); }); });
 })();
