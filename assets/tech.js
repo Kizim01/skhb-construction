@@ -39,7 +39,8 @@
 
   // Full-screen viewer. Opening it adds a step to the browser history, so the phone's back
   // button or gesture closes it and leaves the visitor where they were on the page.
-  var v = $('.viewer'), vt = $('.v-track'), caps = [], at = 0, from = null;
+  var v = $('.viewer'), vt = $('.v-track'), caps = [], at = 0, from = null, opener = null, back = null;
+  function refocus() { if (back && !v.open) back.focus({ preventScroll: true }); }
   function show(i) {
     at = i;
     $('.v-count').textContent = (i + 1) + ' of ' + caps.length;
@@ -51,6 +52,7 @@
     vt.scrollTo({ left: i * vt.clientWidth, behavior: how || calm });
   }
   function open(model) {
+    opener = document.activeElement;
     v.classList.toggle('model', model);
     v.showModal();
     try { history.pushState({ viewer: true }, ''); } catch (err) {}
@@ -93,7 +95,10 @@
     var d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
     if (d && caps.length) { e.preventDefault(); go(at + d); }
   });
-  window.addEventListener('popstate', function () { if (v.open) v.close(); });
+  window.addEventListener('popstate', function () {
+    if (v.open) v.close();
+    setTimeout(refocus, 0); // the browser drops focus when it steps back
+  });
   // Pictures also close with a downward swipe
   var sx = 0, sy = 0, pull = 0;
   function settle() { vt.style.transform = ''; vt.style.opacity = ''; }
@@ -115,11 +120,12 @@
     settle();
     document.documentElement.style.overflow = '';
     vt.replaceChildren();
+    back = opener; refocus();
     if (!from) return;
     // Leave the row on the picture that was open
     var li = $$('li', from)[at], t = $('.track', from);
     t.scrollTo({ left: li.offsetLeft - t.firstElementChild.offsetLeft, behavior: 'instant' });
-    $('.shot', li).focus({ preventScroll: true });
+    back = $('.shot', li); refocus();
   });
 
   // Picture rows
