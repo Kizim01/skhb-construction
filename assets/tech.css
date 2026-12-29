@@ -42,7 +42,12 @@ html { scroll-padding-top: 76px; }
 .viewer::backdrop { background: #050506; }
 .v-track { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .v-track img { flex: 0 0 100%; width: 100%; height: 100%; padding: 72px 0 96px; object-fit: contain; scroll-snap-align: center; scroll-snap-stop: always; }
-.v-track iframe { flex: 0 0 100%; width: 100%; height: calc(100% - 144px); margin: 72px 0; border: 0; }
+/* 3D model: the picture stays, dimmed, until the model is ready */
+.v-model { position: relative; flex: 0 0 100%; height: calc(100% - 144px); margin: 72px 0; background: #111114 center / cover; }
+.v-model canvas { position: absolute; inset: 0; opacity: 0; transition: opacity .6s; } .v-model.ready canvas { opacity: 1; }
+.v-model:not(.ready)::before { content: ''; position: absolute; inset: 0; background: rgba(5,5,6,.6); }
+.v-load { position: absolute; left: 50%; top: 50%; width: min(240px, 60%); height: 4px; margin-left: calc(min(240px, 60%) / -2); border-radius: 4px; background: rgba(255,255,255,.25); overflow: hidden; }
+.v-load::after { content: ''; display: block; height: 100%; background: #fff; transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform .2s; }
 .viewer.model .v-track { overflow: hidden; }
 .viewer.model :is(.v-prev, .v-next) { display: none; }
 .v-cap { position: absolute; left: 24px; right: 24px; bottom: calc(28px + env(safe-area-inset-bottom)); text-align: center; font-size: 16px; pointer-events: none; }
