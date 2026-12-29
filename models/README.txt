@@ -8,3 +8,5 @@
   `npm i three@0.187.0 esbuild && npx esbuild models/src/model-viewer.js --bundle --minify --format=esm --target=es2020 --legal-comments=inline --outfile=assets/model-viewer.js`
 - **Add a model**: put the `.glb` here and give an "Explore in 3D" button `data-model="models/name.glb"`, a `data-title`,
   and optionally `data-view="turn,tilt,distance"` for the opening angle (radians, then 1 = whole model in view).
+
+`heath-pond.glb` is shown on `heath-ponds.html` by the same viewer (about 255,000 triangles, plus flat shapes for the water).
