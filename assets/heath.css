@@ -33,3 +33,5 @@
 }
 @media (prefers-reduced-motion: reduce) { .yr-pics, .model canvas { transition: none; } }
 .story .yr-help { margin: 12px 0 0; font-size: 15px; color: #b4b4bb; }
+/* Whole model in view below the floating menu, so its Close button is never covered */
+.model { max-height: calc(100svh - 120px); min-height: 280px; width: 100%; scroll-margin-top: 90px; }

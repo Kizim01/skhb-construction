@@ -92,6 +92,7 @@ function shut() { turn++; if (unmount) unmount(); unmount = null; box.classList.
 open.addEventListener('click', async () => {
   const mine = ++turn;
   open.hidden = true; close.hidden = false; msg.textContent = 'Loading the 3D model';
+  box.scrollIntoView({ block: 'start', behavior: still ? 'instant' : 'smooth' });
   const failed = () => { if (mine === turn) { shut(); msg.textContent = 'The 3D model did not load. Please try again.'; } };
   try {
     const m = await import('./model-viewer.js');
