@@ -1,4 +1,4 @@
-// Background point cloud walkthrough: wide cut on computers, tall cut on phones.
+// Background point cloud film (Paddington Square, then Notting Hill): wide cut on computers, tall cut on phones.
 // Visitors who ask for less motion or less data get a still frame instead.
 (function () {
   var box = document.querySelector('.walk-bg');
@@ -16,7 +16,7 @@
     btn.setAttribute('aria-label', video.paused ? 'Play background video' : 'Pause background video');
   }
   function load() {
-    var base = 'videos/scan-walk-' + (tall.matches ? 'tall' : 'wide');
+    var base = 'videos/' + (tall.matches ? 'scan-glide-tall' : 'scan-walk-wide');
     video.poster = base + '.jpg';
     show();
     if (calm.matches || saver) { video.removeAttribute('src'); video.load(); btn.hidden = true; return; }
