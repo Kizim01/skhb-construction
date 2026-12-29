@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Explore our LiDAR scans in 3D | SKHB Construction</title>
+<meta name="description" content="Step inside real LiDAR scans. Turn the point clouds, cut through the building, fade from scan to 3D design and look around in 360 photos.">
+<link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://skhb.co.uk/scans.html">
+<meta property="og:title" content="Explore our LiDAR scans in 3D"><meta property="og:description" content="Turn real point clouds, cut through the building and look around in 360 photos."><meta property="og:type" content="website"><meta property="og:url" content="https://skhb.co.uk/scans.html"><meta property="og:image" content="https://skhb.co.uk/scans/share.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#05070c">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#05070c;color:#f2f5fa;font:15px/1.4 Inter,system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.glass{background:rgba(20,26,38,.66);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.12)}
+header{position:fixed;left:20px;right:20px;top:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;pointer-events:none}
+.t{text-shadow:0 1px 12px #05070c}
+h1{font-size:25px;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
+.t p{margin:6px 0 0;color:#b4becd;max-width:36ch;transition:opacity 1.5s}
+.strip{display:flex;gap:2px;padding:4px;border-radius:24px;overflow-x:auto;scrollbar-width:none;pointer-events:auto}
+.strip::-webkit-scrollbar{display:none}
+button{font:500 14px/1 Inter,system-ui,sans-serif;color:#d5dce8;background:none;border:0;border-radius:20px;height:42px;padding:0 14px;white-space:nowrap;cursor:pointer;flex:none}
+@media(hover:hover){button:hover{color:#fff;background:rgba(255,255,255,.08)}}
+button{touch-action:manipulation;transition:transform .12s}button:active{transform:scale(.94);background:rgba(255,255,255,.18)}
+html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.sl{touch-action:none}.sl.held{color:#fff}#dock{touch-action:none}
+button[aria-pressed=true]{background:rgba(255,255,255,.92);color:#0a0e16}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid #3b9eff;outline-offset:-2px}
+#dock{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(700px,calc(100% - 20px));display:grid;gap:4px;padding:8px 12px;border-radius:26px}
+.row{display:flex;gap:6px 14px;align-items:center}
+.row[hidden],[hidden]{display:none!important}
+.sl{flex:1;display:flex;align-items:center;gap:10px;font-size:14px;color:#c3ccd9;white-space:nowrap}
+input[type=range]{flex:1;width:100%;height:40px;margin:0;accent-color:#3b9eff}
+output{min-width:44px;text-align:right;font-variant-numeric:tabular-nums;color:#f2f5fa}
+.seg{display:flex;flex:1;background:rgba(0,0,0,.3);border-radius:20px}.seg button{flex:1;height:36px}.dl{font-size:14px;color:#c3ccd9}#hdV{min-width:56px;font-size:14px}
+.acts{justify-content:center;gap:4px}
+.sw{width:40px;padding:0;display:grid;place-items:center}
+.sw i{width:21px;height:21px;border-radius:50%;display:block}
+.sw[aria-pressed=true]{background:none}
+.sw[aria-pressed=true] i{box-shadow:0 0 0 2px #0a0e16,0 0 0 4px #fff}
+#balls{position:absolute;right:0;bottom:calc(100% + 8px);display:flex;align-items:center;gap:8px;height:42px;padding:0 15px 0 11px;border-radius:21px;color:#fff}#balls[hidden]{display:none}#balls i{width:19px;height:19px;border-radius:50%;border:2px solid #b9dcff;background:radial-gradient(circle at 35% 30%,#fff,#d9a878 40%,#4a6a80 85%);box-shadow:0 0 8px #6ab4ff}
+#panoBar{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;justify-items:center;gap:10px;color:#dfe7f2;text-shadow:0 0 10px #000}.pb{display:flex;gap:8px}#ctlBtn[hidden]{display:none}#ctlBtn,#panoX{color:#fff;height:46px;padding:0 22px;border-radius:24px}
+#fadeRow{width:min(420px,calc(100vw - 24px));padding:5px 16px;border-radius:24px;text-shadow:none}#fadeRow[hidden]{display:none}#fadeRow .sl{width:100%}
+.photo:not(.ctl) #dock,.photo header,.photo #wipeRow,.photo #scatter,.photo #inside,.photo #balls{display:none!important}.photo.ctl #panoBar{bottom:calc(var(--dk) + 26px)}
+#load{position:fixed;left:50%;top:62%;font-size:14px;transform:translate(-50%,-50%);text-align:center;color:#c6d0df;pointer-events:none;transition:opacity .5s;text-shadow:0 0 12px #05070c}
+#load.off{opacity:0}
+.touch .glass{background:rgba(16,21,31,.9);backdrop-filter:none;-webkit-backdrop-filter:none}
+@media(max-width:700px){
+header{left:8px;right:8px;top:8px;flex-direction:column-reverse;gap:8px}.strip{max-width:100%}.strip button{height:38px;padding:0 12px;font-size:13px}
+.t{padding-left:8px}h1{display:none}.t p{font-size:13px;margin:0}
+#dock{bottom:8px;width:calc(100% - 16px);padding:5px 8px;border-radius:20px;gap:0}
+.row{gap:4px 8px}.sl{font-size:13px;gap:6px}input[type=range]{height:38px}
+output{min-width:34px}button{font-size:13px}.acts{justify-content:space-between;gap:0}.acts button{padding:0 5px;height:38px}.acts .sw{width:27px;padding:0}.sw i{width:19px;height:19px}}
+.nav{display:flex;gap:8px;min-width:0;max-width:100%;pointer-events:auto}
+.home{display:flex;align-items:center;gap:8px;flex:none;padding:0 16px 0 14px;border-radius:26px;color:#fff;font-weight:600;letter-spacing:.04em;text-decoration:none}
+.home i{width:8px;height:8px;border-left:2px solid;border-bottom:2px solid;transform:rotate(45deg)}
+.home:focus-visible{outline:2px solid #3b9eff;outline-offset:2px}@media(hover:hover){.home:hover{background:rgba(40,50,70,.8)}}
+@media(max-width:700px){.home{font-size:13px;padding:0 12px 0 11px;border-radius:24px}.strip{flex:1}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Interactive 3D view: sparkling LiDAR scan and 3D design"></canvas>
+<header><div class="t"><h1 id="name">Little Kudu</h1><p id="hint"></p></div><div class="nav"><a class="home glass" href="design-technology.html#scans" aria-label="Back to the SKHB Construction website"><i aria-hidden="true"></i>SKHB</a><div class="strip glass" id="projects" role="group" aria-label="Project"></div></div></header>
+<div id="load" role="status">Loading scan</div>
+<div id="panoBar" hidden><span id="panoL" role="status"></span><div id="fadeRow" class="glass" hidden><label class="sl" for="fade">Photo<input id="fade" type="range" min="0" max="1000" value="0" aria-label="Fade from the photo to the point cloud"><span>Point cloud</span></label></div><div class="pb"><button id="ctlBtn" class="glass" aria-controls="dock" hidden>Controls</button><button id="panoX" class="glass">Back to scan</button></div></div>
+<div id="dock" class="glass" role="group" aria-label="Viewer controls">
+  <button id="balls" class="glass" hidden><i></i><span id="ballsT">Hide 360s</span></button>
+  <div id="tune" hidden>
+    <div class="row"><label class="sl" for="sparkle">Sparkle<input id="sparkle" type="range" min="0" max="100" step="1" value="10"><output id="sparkleV" for="sparkle">10%</output></label><label class="sl" for="wind">Wind<input id="wind" type="range" min="0" max="1" step="0.02" value="0.4"></label></div>
+    <div class="row"><label class="sl" for="grain">Point size<input id="grain" type="range" min="20" max="250" step="5" value="20"><output id="grainV" for="grain">20%</output></label><label class="sl" for="dens">Density<input id="dens" type="range" min="5" max="100" step="1" value="100"><output id="densV" for="dens">100%</output></label></div>
+    <div class="row"><label class="sl" for="drift">Drift<input id="drift" type="range" min="0" max="2" step="0.05" value="0"></label><button id="spin" aria-pressed="true">Turn</button></div>
+  </div>
+  <div class="row" id="wipeRow"><label class="sl" for="wipe">Scan<input id="wipe" type="range" min="0" max="1000" value="0" aria-label="Scan to 3D design"><span id="la">3D design</span></label></div>
+  <div class="row"><label class="sl" for="cut">Height<input id="cut" type="range" min="2" max="100" step="0.5" value="78"><output id="cutV" for="cut"></output></label></div>
+  <div class="row"><label class="sl" for="side">Section<input id="side" type="range" min="0" max="100" step="0.5" value="100"><output id="sideV" for="side">Off</output></label></div>
+  <div class="row" id="hdRow" hidden><span class="dl">Detail</span><div class="seg" id="detail" role="group" aria-label="Detail"><button data-l="0" aria-pressed="true">Standard</button><button data-l="1" aria-pressed="false">High</button><button data-l="2" aria-pressed="false">Finest</button></div><output id="hdV" aria-live="off"></output></div>
+  <div class="row acts">
+    <button id="scatter">Scatter</button><button id="inside" aria-pressed="false">Go inside</button>
+    <button class="sw" data-col="0" aria-pressed="true" aria-label="Real colours"><i style="background:linear-gradient(135deg,#d9b48a,#7d5a45 55%,#4d6b5c)"></i></button>
+    <button class="sw" data-col="1" aria-pressed="false" aria-label="Rainbow by height"><i style="background:linear-gradient(0deg,#ff1a30,#ffb010,#4dff40,#10c0ff,#c030ff)"></i></button>
+    <button class="sw" data-col="2" aria-pressed="false" aria-label="Blue glow"><i style="background:linear-gradient(0deg,#1450e0,#8fd8ff)"></i></button>
+    <button class="sw" data-col="3" aria-pressed="false" aria-label="White sand"><i style="background:linear-gradient(0deg,#8b8375,#fff6e4)"></i></button>
+    <button id="tuneBtn" aria-expanded="false" aria-controls="tune">Tune</button>
+  </div>
+</div>
+<script type="module" src="scans/scans.js"></script>
+</body>
+</html>
