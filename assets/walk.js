@@ -16,7 +16,7 @@
     btn.setAttribute('aria-label', video.paused ? 'Play background video' : 'Pause background video');
   }
   function load() {
-    var base = 'videos/' + (tall.matches ? 'scan-glide-tall' : 'scan-walk-wide');
+    var base = 'videos/scan-glide-' + (tall.matches ? 'tall' : 'wide');
     video.poster = base + '.jpg';
     show();
     if (calm.matches || saver) { video.removeAttribute('src'); video.load(); btn.hidden = true; return; }
