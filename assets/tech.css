@@ -74,3 +74,6 @@ html { scroll-padding-top: 76px; }
 @media (prefers-reduced-motion: reduce) { .site-nav, .local, .shot img { transition: none; } }
 @media (max-width: 400px) { .local a { font-size: 14px; } }
 .viewer button:disabled { opacity: .3; cursor: default; }
+/* Sideways moves between pictures; up and down is ours, for swipe to close */
+.v-track { touch-action: pan-x pinch-zoom; }
+.has-walk > .cta-section .more { margin: 14px 0 0; } .more a { display: inline-block; padding: 10px 14px; }

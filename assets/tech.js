@@ -37,7 +37,8 @@
   });
   update();
 
-  // Full-screen viewer. A <dialog>, so Escape and Android's back gesture close it.
+  // Full-screen viewer. Opening it adds a step to the browser history, so the phone's back
+  // button or gesture closes it and leaves the visitor where they were on the page.
   var v = $('.viewer'), vt = $('.v-track'), caps = [], at = 0, from = null;
   function show(i) {
     at = i;
@@ -52,6 +53,7 @@
   function open(model) {
     v.classList.toggle('model', model);
     v.showModal();
+    try { history.pushState({ viewer: true }, ''); } catch (err) {}
     document.documentElement.style.overflow = 'hidden';
   }
   function openPictures(rail, i) {
@@ -91,7 +93,26 @@
     var d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
     if (d && caps.length) { e.preventDefault(); go(at + d); }
   });
+  window.addEventListener('popstate', function () { if (v.open) v.close(); });
+  // Pictures also close with a downward swipe
+  var sx = 0, sy = 0, pull = 0;
+  function settle() { vt.style.transform = ''; vt.style.opacity = ''; }
+  vt.addEventListener('touchstart', function (e) {
+    pull = 0; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, { passive: true });
+  vt.addEventListener('touchmove', function (e) {
+    var zoomed = window.visualViewport && window.visualViewport.scale > 1.01;
+    if (!caps.length || zoomed || e.touches.length > 1) { pull = 0; settle(); return; }
+    var dy = e.touches[0].clientY - sy, dx = Math.abs(e.touches[0].clientX - sx);
+    if (!pull && (dy < 12 || dx > dy)) return;
+    pull = Math.max(1, dy);
+    vt.style.transform = 'translateY(' + pull + 'px)'; vt.style.opacity = Math.max(0.3, 1 - pull / 500);
+  }, { passive: true });
+  vt.addEventListener('touchend', function () { if (pull > 90) v.close(); else settle(); pull = 0; });
+  vt.addEventListener('touchcancel', function () { pull = 0; settle(); });
   v.addEventListener('close', function () {
+    if (history.state && history.state.viewer) history.back(); // closed without the back button
+    settle();
     document.documentElement.style.overflow = '';
     vt.replaceChildren();
     if (!from) return;

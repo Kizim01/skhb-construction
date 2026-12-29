@@ -26,6 +26,10 @@
       nav.querySelectorAll('.links a').forEach(function (a) {
         a.addEventListener('click', function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); });
       });
+      // A tap anywhere else, or Escape, closes the menu
+      var shut = function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
+      document.addEventListener('click', function (e) { if (nav.classList.contains('open') && !nav.contains(e.target)) shut(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { shut(); btn.focus(); } });
     }
   }
 
