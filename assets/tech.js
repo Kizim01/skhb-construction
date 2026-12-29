@@ -76,7 +76,7 @@
     f.allowFullscreen = true;
     from = null; caps = [];
     vt.replaceChildren(f);
-    $('.v-count').textContent = ''; $('.v-cap').textContent = 'Drag to turn, pinch or scroll to zoom';
+    $('.v-count').textContent = ''; $('.v-cap').textContent = 'Large models take a few seconds to load. Drag to turn, pinch or scroll to zoom.';
     open(true);
   }
   vt.addEventListener('scroll', function () {
