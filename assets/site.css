@@ -498,3 +498,4 @@ section h3[style] { font-family: var(--font) !important; color: var(--text) !imp
 .client-list li { padding: 18px 20px; border-radius: 20px; background: rgba(255,255,255,0.04); border: 1px solid var(--line); }
 .client-list b { display: block; font-size: 18px; font-weight: 600; color: var(--text); }
 .client-list span { display: block; margin-top: 2px; font-size: 14px; line-height: 1.4; color: var(--text-2); }
+.seq-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
