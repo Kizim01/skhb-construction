@@ -143,5 +143,5 @@
     $('.all', rail).addEventListener('click', function () { openPictures(rail, 0); });
     $$('.shot', rail).forEach(function (s, i) { s.addEventListener('click', function () { openPictures(rail, i); }); });
   });
-  $$('.go').forEach(function (b) { b.addEventListener('click', function () { openModel(b); }); });
+  $$('button.go').forEach(function (b) { b.addEventListener('click', function () { openModel(b); }); });
 })();
